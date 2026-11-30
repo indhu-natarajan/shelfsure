@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShelfSure — pick the right product in Finnish stores</title>
+<meta name="description" content="Know exactly which one to pick, before you reach the Finnish shelf.">
+<meta name="theme-color" content="#1f4e46">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <button class="brand" id="homeBtn" aria-label="Home">🛒 <span id="appName">ShelfSure</span></button>
+  <div class="top-right">
+    <button class="chain-chip" id="chainChip" aria-label="Change store"></button>
+    <button class="list-btn" id="listBtn" aria-label="My list">My list <span id="listCount">0</span></button>
+  </div>
+</header>
+
+<main id="view"></main>
+
+<footer class="foot">
+  Photos taken by hand in Finnish stores. Prices are what we saw on the date shown — they change.
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
