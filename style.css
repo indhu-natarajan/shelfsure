@@ -97,3 +97,13 @@ p.lead{color:var(--muted);margin:0 0 16px}
 .btn.ghost{background:#fff;color:var(--brand);border:2px solid var(--brand)}
 textarea{width:100%;min-height:70px;border-radius:10px;border:1px solid var(--line);padding:10px;font:inherit}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:15px;z-index:30}
+
+/* AI helper bubble */
+.ai{position:relative;background:linear-gradient(135deg,#eef6f3,#f4efff);border:1px solid #cfe3dc;border-radius:16px 16px 16px 4px;padding:12px 14px;margin:8px 0 16px;box-shadow:0 2px 8px rgba(31,78,70,.08)}
+.ai-head{font-size:13px;font-weight:700;letter-spacing:.02em;color:#5b3fa8;margin-bottom:4px}
+.ai-body{font-size:17px}
+.ai-foot{font-size:12px;color:var(--muted);margin-top:6px}
+.ai.thinking .ai-body{color:var(--muted)}
+.dots i{display:inline-block;width:6px;height:6px;margin-right:3px;border-radius:50%;background:#5b3fa8;opacity:.3;animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+@keyframes blink{50%{opacity:1}}

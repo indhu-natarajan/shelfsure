@@ -121,11 +121,12 @@
     $view.querySelectorAll("[data-cat]").forEach(function (b) { b.onclick = function () { currentCat = b.getAttribute("data-cat"); viewHome(); }; });
     bindTiles();
     if (q) {
+      document.getElementById("answer").innerHTML = '<div class="ai thinking"><div class="ai-head">✨ AI helper</div><div class="ai-body"><span class="dots"><i></i><i></i><i></i></span> Checking our cards…</div></div>';
       log("search", { q: q, local_hits: results.slice(0, 3).map(function (c) { return c.id; }) });
       askAI(q).then(function (res) {
-        if (!res || !res.reply) return;
+        if (!res || !res.reply) { document.getElementById("answer").innerHTML = ""; return; }
         var ids = (res.ids || []).filter(card);
-        document.getElementById("answer").innerHTML = '<div class="answer">💡 ' + esc(res.reply) + '</div>';
+        document.getElementById("answer").innerHTML = '<div class="ai"><div class="ai-head">✨ AI helper</div><div class="ai-body">' + esc(res.reply) + '</div><div class="ai-foot">Answered only from our checked product cards — no guessing.</div></div>';
         if (ids.length) {
           var merged = ids.map(card);
           results.forEach(function (c) { if (merged.indexOf(c) < 0) merged.push(c); });
@@ -134,7 +135,7 @@
           bindTiles();
         }
         log("ai_answer", { q: q, ids: ids });
-      }).catch(function () {});
+      }).catch(function () { var a = document.getElementById("answer"); if (a) a.innerHTML = ""; });
     }
   }
   function tiles(list) {
