@@ -3,15 +3,25 @@
 // Works with either GEMINI_API_KEY (free from Google AI Studio) or ANTHROPIC_API_KEY.
 // If no key is set, it returns 204 and the app falls back to its built-in keyword search.
 
+// Tries several Gemini models in turn, so a busy model (503) or a retired one (404) doesn't break the app.
+const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : [])
+  .concat(["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]);
+
 async function callGemini(prompt) {
-  const model = process.env.GEMINI_MODEL || "gemini-flash-latest";
-  const r = await fetch(
-    "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-    { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
-      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) });
-  const j = await r.json();
-  if (!r.ok) throw new Error("Gemini " + r.status + ": " + (j?.error?.message || "error"));
-  return j?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+  let lastErr;
+  for (const model of MODELS) {
+    try {
+      const r = await fetch(
+        "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
+        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+          body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) });
+      const j = await r.json();
+      if (!r.ok) { lastErr = new Error(model + " " + r.status + ": " + (j?.error?.message || "error")); if (r.status === 400 || r.status === 403) throw lastErr; continue; }
+      const text = j?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+      if (text) return { text, model };
+    } catch (e) { lastErr = e; if (/ 40[03]:/.test(e.message)) throw e; }
+  }
+  throw lastErr || new Error("no model answered");
 }
 
 module.exports = async function handler(req, res) {
@@ -20,7 +30,7 @@ module.exports = async function handler(req, res) {
     const out = { gemini_key_set: !!process.env.GEMINI_API_KEY, anthropic_key_set: !!process.env.ANTHROPIC_API_KEY,
       supabase_set: !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY), model: process.env.GEMINI_MODEL || "gemini-flash-latest" };
     if (process.env.GEMINI_API_KEY) {
-      try { out.test_reply = (await callGemini('Reply with JSON only: {"ok": true}')).slice(0, 80); }
+      try { const g = await callGemini('Reply with JSON only: {"ok": true}'); out.test_reply = g.text.slice(0, 80); out.model_used = g.model; }
       catch (e) { out.error = String(e.message).slice(0, 300); }
     }
     return res.status(200).json(out);
@@ -48,7 +58,7 @@ Reply with JSON only: {"ids": ["..."], "reply": "..."}`;
   try {
     let text = "";
     if (process.env.GEMINI_API_KEY) {
-      text = await callGemini(prompt);
+      text = (await callGemini(prompt)).text;
     } else if (process.env.ANTHROPIC_API_KEY) {
       const r = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
