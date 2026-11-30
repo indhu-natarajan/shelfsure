@@ -501,8 +501,8 @@ window.CARDS = [
 },
 {
   id: "dishliquid", name: "Dishwashing liquid (hand)", fi: "Astianpesuaine", category: "Cleaning", hero: "357",
-  aliases: ["dish soap","dishwashing liquid","washing up liquid","dish liquid","astianpesuaine","vim"],
-  summary: "For washing dishes by hand: ASTIANPESUAINE. Next to it is rinse aid for machines — different product.",
+  aliases: ["dish soap","dishwashing liquid","washing up liquid","dish liquid","hand dish wash","astianpesuaine","vim"],
+  summary: "For washing dishes BY HAND: ASTIANPESUAINE. The clear bottles next to it may be rinse aid for machines — a different product.",
   words: [
     ["astianpesuaine", "dishwashing liquid (hand)"],
     ["tiiviste", "concentrate"],
@@ -523,36 +523,55 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf — only for dishwashers", photo:"372" }
+    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf — only for dishwasher machines (see Rinse aid)", photo:"372" }
   ]
 },
 {
-  id: "dishwasher", name: "Dishwasher tablets & rinse aid", fi: "Konetiskiaine", category: "Cleaning", hero: "787",
-  aliases: ["dishwasher","dishwasher tablets","dishwasher capsules","rinse aid","dishwasher salt","konetiskiaine","huuhtelukirkaste","finish","dishwasher warning light"],
-  summary: "Machine dishwashing: tablets/capsules = KONETISKIKAPSELI / -TABLETTI. RINSE AID = HUUHTELUKIRKASTE (dishes dry better).",
+  id: "dishwasher", name: "Dishwasher tablets", fi: "Konetiskikapseli", category: "Cleaning", hero: "787",
+  aliases: ["dishwasher","dishwasher tablets","dishwasher capsules","dishwasher detergent","dishwasher pods","konetiskiaine","konetiskikapseli","finish"],
+  summary: "For the dishwashing MACHINE: capsules / tablets = KONETISKIKAPSELI or KONETISKITABLETTI. 'All in one' also does the job of rinse aid and salt.",
   words: [
     ["konetiskiaine", "dishwasher detergent"],
-    ["konetiskikapseli / -tabletti", "dishwasher capsule / tablet"],
-    ["huuhtelukirkaste", "rinse aid"],
-    ["all in one", "includes rinse aid and salt functions"]
+    ["konetiski-kapseli / -tabletti", "dishwasher capsule / tablet"],
+    ["all in one", "includes rinse-aid and salt functions"],
+    ["kpl", "pieces"]
   ],
-  tips: [
-    "If the rinse-aid light is on, dishes may come out wet — refill with huuhtelukirkaste.",
-    "Never put hand dishwashing liquid in the dishwasher."
-  ],
+  tips: [ "Never put hand dishwashing liquid (astianpesuaine) in the dishwasher — it foams." ],
   picks: {
     K: [
       { role:"pick", name:"Pirkka all-in-one konetiskikapseli 40 kpl", price:"7.99 €", photo:"787" },
       { role:"option", name:"Finish Ultimate 35 kpl", price:"8.35 €", photo:"728" },
-      { role:"option", name:"Finish Power Gel", price:"6.65 €", photo:"706" }
+      { role:"option", name:"Finish Power Gel", price:"6.65 €", photo:"706", note:"Liquid gel instead of tablets" }
     ],
     S: [
-      { role:"pick", name:"Coop huuhtelukirkaste (rinse aid) 0.5 l", price:"2.15 €", photo:"372" },
-      { role:"option", name:"Finish Ultimate", price:"—", photo:"728" }
+      { role:"pick", name:"Finish Ultimate", price:"price not checked at S", photo:"728" }
     ]
   },
   lookalikes: [
-    { name:"Hand dishwashing liquid", why:"Same aisle — NOT for machines", photo:"357" }
+    { name:"Hand dishwashing liquid", why:"Same aisle — NOT for machines", photo:"357" },
+    { name:"Rinse aid (huuhtelukirkaste)", why:"A separate liquid for the machine's rinse-aid slot — see the Rinse aid card", photo:"372" }
+  ]
+},
+{
+  id: "rinseaid", name: "Rinse aid", fi: "Huuhtelukirkaste", category: "Cleaning", hero: "372",
+  aliases: ["rinse aid","huuhtelukirkaste","dishwasher rinse","dishes not drying","wet dishes","dishwasher warning light"],
+  summary: "Rinse aid = HUUHTELUKIRKASTE. It goes into the separate rinse-aid slot in the dishwasher door and helps dishes come out dry and spot-free.",
+  words: [
+    ["huuhtelukirkaste", "rinse aid"],
+    ["konetiskiin", "for the dishwasher"],
+    ["astianpesuaine", "HAND dishwashing liquid (different!)"]
+  ],
+  tips: [
+    "If the rinse-aid warning light is on, refill the rinse-aid slot with huuhtelukirkaste.",
+    "Without it, plastic and glass often come out wet."
+  ],
+  picks: {
+    K: [ { role:"pick", name:"Rinse aid (huuhtelukirkaste)", price:"not photographed at K yet" } ],
+    S: [ { role:"pick", name:"Coop huuhtelukirkaste 0.5 l", price:"2.15 €", photo:"372" } ]
+  },
+  lookalikes: [
+    { name:"Hand dishwashing liquid (astianpesuaine)", why:"Similar clear bottle on the same shelf — for washing by hand", photo:"357" },
+    { name:"Dishwasher capsules", why:"The detergent for the machine — goes in the other slot", photo:"787" }
   ]
 },
 {

@@ -62,11 +62,11 @@
       var names = c.aliases.concat([c.name, c.fi]).map(norm);
       names.forEach(function (a) {
         if (a === nq) score += 20;
-        else if (a.length > 2 && (nq.indexOf(a) >= 0)) score += 8 + a.length / 4;
+        else if (a.length > 2 && (" " + nq + " ").indexOf(" " + a + " ") >= 0) score += 8 + a.length / 4;
         else if (nq.length > 2 && a.indexOf(nq) >= 0) score += 6;
       });
-      var hay = norm(names.join(" ") + " " + c.words.map(function (w) { return w.join(" "); }).join(" "));
-      qWords.forEach(function (w) { if (hay.indexOf(w) >= 0) score += 1.5; });
+      var hay = (" " + norm(names.join(" ") + " " + c.words.map(function (w) { return w.join(" "); }).join(" ")) + " ");
+      qWords.forEach(function (w) { if (hay.indexOf(" " + w + " ") >= 0) score += 1.5; });
       if (score > 0) out.push({ card: c, score: score });
     });
     out.sort(function (a, b) { return b.score - a.score; });
@@ -109,7 +109,7 @@
       '<h1>What do you need?</h1>' +
       '<p class="lead">Type it in English — see the real package, the Finnish words on it, and which one to pick.</p>' +
       '<form class="search" id="sform"><input id="q" type="search" autocomplete="off" placeholder="e.g. milk, cream for curry, dish soap" value="' + esc(q || "") + '"><button>Find</button></form>' +
-      '<p class="hint">Try: <a href="#/search/cream">cream</a> · <a href="#/search/milk%20for%20chai">milk for chai</a> · <a href="#/search/overnight%20oats">overnight oats</a> · <a href="#/search/rinse%20aid">rinse aid</a></p>' +
+      '<p class="hint">Try: <a href="#/search/cooking%20cream">cooking cream</a> · <a href="#/search/milk%20for%20chai">milk for chai</a> · <a href="#/search/overnight%20oats">overnight oats</a> · <a href="#/search/rinse%20aid">rinse aid</a></p>' +
       '<div id="answer"></div>' +
       (q ? '' : '<div class="cats">' + cats.map(function (c) { return '<button data-cat="' + esc(c) + '" class="' + (c === currentCat ? "on" : "") + '">' + esc(c) + '</button>'; }).join("") + '</div>') +
       '<div class="grid" id="grid">' + tiles(results) + '</div>' +
