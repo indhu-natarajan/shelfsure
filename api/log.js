@@ -20,7 +20,11 @@ module.exports = async function handler(req, res) {
   try {
     await fetch(url.replace(/\/$/, "") + "/rest/v1/events", {
       method: "POST",
-      headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + key, Prefer: "return=minimal" },
+      headers: Object.assign(
+        { "Content-Type": "application/json", apikey: key, Prefer: "return=minimal" },
+        // new-style keys (sb_secret_…) go only in the apikey header; legacy JWT keys also need Authorization
+        key.startsWith("sb_") ? {} : { Authorization: "Bearer " + key }
+      ),
       body: JSON.stringify(row)
     });
   } catch (e) {}
