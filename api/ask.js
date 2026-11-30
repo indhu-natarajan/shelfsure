@@ -28,7 +28,7 @@ Reply with JSON only: {"ids": ["..."], "reply": "..."}`;
     let text = "";
     if (process.env.GEMINI_API_KEY) {
       const r = await fetch(
-        "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + process.env.GEMINI_API_KEY,
+        "https://generativelanguage.googleapis.com/v1beta/models/" + (process.env.GEMINI_MODEL || "gemini-flash-latest") + ":generateContent?key=" + process.env.GEMINI_API_KEY,
         { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) });
       const j = await r.json();
