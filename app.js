@@ -54,7 +54,8 @@
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 %]/g, " ").replace(/\s+/g, " ").trim(); }
   function localSearch(q) {
     var nq = norm(q); if (!nq) return [];
-    var qWords = nq.split(" ").filter(function (w) { return w.length > 2; });
+    var STOP = ["for","the","and","with","what","which","need","want","buy","good","best","some","one","to","a","of","in","my","i"];
+    var qWords = nq.split(" ").filter(function (w) { return w.length > 2 && STOP.indexOf(w) < 0; });
     var out = [];
     CARDS.forEach(function (c) {
       var score = 0;
@@ -69,7 +70,9 @@
       if (score > 0) out.push({ card: c, score: score });
     });
     out.sort(function (a, b) { return b.score - a.score; });
-    return out.map(function (o) { return o.card; });
+    if (!out.length) return [];
+    var top = out[0].score;
+    return out.filter(function (o) { return o.score >= top * 0.3; }).slice(0, 6).map(function (o) { return o.card; });
   }
 
   function askAI(q) {
