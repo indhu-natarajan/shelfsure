@@ -9,6 +9,7 @@ window.SEEN = { K: "K-Citymarket, 28 Nov 2026", S: "Prisma, 29 Nov 2026" };
 window.CARDS = [
 {
   id: "milk", name: "Milk", fi: "Maito", category: "Dairy", hero: "625",
+  story: "She took the light-blue carton at random. It was fat-free (rasvaton) and burnt at the bottom every time she boiled it. It took her a month to work out why.",
   aliases: ["milk","maito","whole milk","full fat milk","low fat milk","skim milk","skimmed milk","fat free milk","lactose free milk","milk for tea","milk for chai","milk for kids","doodh","paal"],
   summary: "Cartons are colour-coded: RED = whole, DARK BLUE = light (low-fat), LIGHT BLUE = fat-free.",
   words: [
@@ -318,6 +319,7 @@ window.CARDS = [
 },
 {
   id: "flour", name: "Wheat flour", fi: "Vehnäjauho", category: "Baking", hero: "469",
+  story: "A newcomer bought potato starch (perunajauho) instead of corn starch.",
   aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","maida","atta","whole wheat flour","bread flour","baking"],
   summary: "Wheat flour = VEHNÄJAUHO. Different types are for different baking, and potato starch looks similar.",
   words: [
@@ -621,6 +623,7 @@ window.CARDS = [
 },
 {
   id: "drain", name: "Drain cleaner", fi: "Putkenavaaja", category: "Cleaning", hero: "381",
+  story: "A friend sent him a photo of the drain unblocker to buy. It turned out to be the bathroom one, not for the kitchen sink.",
   aliases: ["drain","drain cleaner","drain unblocker","blocked sink","clogged drain","putkenavaaja","putkimies","sink"],
   summary: "Drain opener = PUTKENAVAAJA. Check the label: KEITTIÖ = kitchen, KYLPYHUONE = bathroom.",
   words: [

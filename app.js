@@ -9,6 +9,16 @@
   };
   var ROLE_LABEL = { pick: "Everyday pick", budget: "Budget pick", option: "Also good" };
   var CONTACT = "schedules.fin@gmail.com";
+  // Real stories from user interviews (Nov 2026), shared without names
+  var STORIES = [
+    { icon: "🥛", text: "Took the light-blue carton. It was fat-free milk, and it burnt every time she boiled it. It took her a month to find out why.", who: "1.5 years in Finland" },
+    { icon: "🚰", text: "A friend sent a photo of the drain unblocker. It turned out to be for the bathroom basin, not the kitchen sink.", who: "1 year in Finland" },
+    { icon: "🧄", text: "Google Translate said valkosipuli means \u201cwhite onion\u201d. It\u2019s garlic.", who: "3 years in Finland" },
+    { icon: "🧴", text: "Big bottles: hand wash or floor wash? Four years in, she still skips them, even on offer.", who: "4 years in Finland" },
+    { icon: "🧂", text: "When her usual salt is sold out, any other brand makes the food too salty or too bland.", who: "1.5 years in Finland" },
+    { icon: "🌽", text: "Bought potato starch instead of corn starch.", who: "4 years in Finland" }
+  ];
+  var SWAPS = [["whipping cream", "cooking cream"], ["fat-free milk", "milk you can boil"], ["fabric softener", "laundry detergent"], ["bathroom drain cleaner", "kitchen one"], ["rinse aid", "dishwasher tablets"]];
 
   // ---------- storage (safe) ----------
   function load(key, fallback) {
@@ -142,17 +152,15 @@
         '<section class="ob-slide">' +
           '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
-          '<h1>Shop like you\'ve lived here <em>for years.</em></h1>' +
-          '<p>Like having a friend who has lived here for years, right beside you at the shelf: the real package, the Finnish words on it, and which one to take.</p>' +
+          '<h1>New here? Never shop <em>in the dark.</em></h1>' +
+          '<p class="swapline">Pick the <span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
+          '<p>ShelfSure is your friend in Finnish supermarkets: the real package, the Finnish words on it, and which one to take. No more burnt milk.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
-          '<h1 style="margin-top:44px">So many <em>lookalikes.</em></h1>' +
-          '<p>Same brand, same carton, sitting side by side. Only one Finnish word tells them apart.</p>' +
-          '<div class="vs">' +
-            '<figure class="yes"><img src="' + img("063") + '" alt="Ruokakerma, cooking cream"><figcaption><b>✓ Ruokakerma</b>Cooking cream. For curry and sauces.</figcaption></figure>' +
-            '<figure class="no"><img src="' + img("041") + '" alt="Kuohukerma, whipping cream"><figcaption><b>✗ Kuohukerma</b>Whipping cream. For desserts.</figcaption></figure>' +
-          '</div>' +
-          '<p>Type what you need in English. ShelfSure shows you which one to pick and what not to confuse it with.</p>' +
+          '<h1 style="margin-top:44px">It happens to <em>all of us.</em></h1>' +
+          '<p>Real stories from newcomers we interviewed:</p>' +
+          '<div class="stories">' + STORIES.slice(0, 4).map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
+          '<p class="punch">Google Translate and AI were right there. <b>It still happened.</b></p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
@@ -189,6 +197,16 @@
         location.replace(location.pathname + target);   // replace: Back never returns to the intro
         route();
     };
+    var sw = document.getElementById("swap"), si = 0;
+    var swapTimer = setInterval(function () {
+      if (!document.body.contains(sw)) return clearInterval(swapTimer);
+      si = (si + 1) % SWAPS.length;
+      sw.classList.remove("go"); void sw.offsetWidth;
+      sw.querySelector(".old").textContent = SWAPS[si][0];
+      sw.querySelector(".new").textContent = SWAPS[si][1];
+      sw.classList.add("go");
+    }, 3200);
+    setTimeout(function () { sw.classList.add("go"); }, 300);
     if (startAt) setTimeout(function () { track.scrollLeft = startAt * track.clientWidth; paint(); }, 0);
     paint();
     log("view_onboarding", { start: startAt || 0 });
@@ -300,7 +318,8 @@
       '<div class="cbody">' +
       '<div class="sec-label">Look for these words on the pack</div>' +
       '<div class="wordchips">' + c.words.map(function (w) { return '<div class="wordchip"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span></div>'; }).join("") + '</div>' +
-      '<div class="summary">' + esc(c.summary) + '</div>';
+      '<div class="summary">' + esc(c.summary) + '</div>' +
+      (c.story ? '<div class="cstory"><b>💬 It happened to a newcomer</b>' + esc(c.story) + '</div>' : '');
 
     chainsShown().forEach(function (ch) {
       var picks = c.picks[ch] || [];
@@ -517,12 +536,15 @@
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     $view.innerHTML =
       '<h1>About <em>ShelfSure</em></h1>' +
-      '<p class="lead">Finnish labels and dozens of lookalike packages make simple shopping hard when you are new here. In our interviews, every newcomer had bought the wrong product at least once: fat-free milk that burns when boiled, whipping cream instead of cooking cream, the wrong drain cleaner.</p>' +
+      '<p class="lead">Finnish labels and dozens of lookalike packages make simple shopping hard when you are new here. In our interviews, every newcomer had bought the wrong product at least once.</p>' +
       '<div class="group">' +
         '<a class="item" href="#" id="installRow"><span>📲 Add ShelfSure to your home screen</span><span>›</span></a>' +
         '<button class="item" id="storeRow"><span>🏪 Show picks for</span><span class="small">' + (state.chain === "B" ? "S + K" : CHAINS[state.chain] ? CHAINS[state.chain].short : "") + ' ›</span></button>' +
         '<button class="item" id="introRow"><span>👋 See the intro again</span><span>›</span></button>' +
       '</div>' +
+      '<div class="sec-label">It happened to them</div>' +
+      '<div class="stories">' + STORIES.map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
+      '<p class="small" style="margin:4px 0 0">Shared in our interviews with newcomers (Nov 2026). Google Translate and AI were right there. It still happened.</p>' +
       '<div class="sec-label">Questions</div>' +
       '<div class="group">' +
         '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The AI helper only points you to these cards. It never invents products.</p></details>' +
