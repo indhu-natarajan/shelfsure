@@ -186,6 +186,7 @@
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
           '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the<span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
           '<p>ShelfSure is your friend in Finnish supermarkets: the real package, the Finnish words on it, and which one to take. No more burnt milk.</p>' +
+          '<p class="guide">A free guide. Nothing to buy here: you shop in the store as usual.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">It happens to <em>all of us.</em></h1>' +
@@ -354,10 +355,11 @@
     var h = '<div class="cardpage">' + cover +
       '<div class="ttl"><h1>' + esc(c.name) + '</h1><span class="fi">' + esc(c.fi) + '</span></div></div>' +
       '<div class="cbody">' +
-      '<div class="sec-label">Look for these words on the pack</div>' +
-      '<div class="wordchips">' + c.words.map(function (w) { return '<div class="wordchip"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span></div>'; }).join("") + '</div>' +
+      '<div class="sec-label">Which one to take</div>' +
       '<div class="summary">' + rich(c.summary) + '</div>' +
       (c.colors ? '<div class="ccode">' + c.colors.map(function (k) { return '<div class="cc"><i style="background:' + k[0] + '"></i><b>' + k[1] + '</b><span>' + esc(k[2]) + '</span></div>'; }).join("") + '</div>' : '') +
+      '<div class="sec-label">Words on the pack</div>' +
+      '<div class="wordchips">' + c.words.map(function (w) { return '<div class="wordchip"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span></div>'; }).join("") + '</div>' +
       (c.story ? '<details class="cstory"><summary>❓ Why it matters</summary>' + esc(c.story) + '</details>' : '') +
       (c.tips && c.tips.length ? '<ul class="tips top">' + c.tips.map(function (t) { return '<li>💡 ' + rich(t) + '</li>'; }).join("") + '</ul>' : '');
 
@@ -386,16 +388,19 @@
       if (!sp[ch].length) return;
       h += '<div class="chainhead"><i style="background:' + CHAINS[ch].color + '"></i><h2>At ' + CHAINS[ch].short + '</h2></div>' +
         '<div class="small">House brand · ' + CHAINS[ch].stores + ' · checked at ' + CHAINS[ch].checked + '</div>';
-      sp[ch].forEach(function (x) { h += pickHtml(x, null, x.p.price ? '<div class="price">' + esc(x.p.price) + '</div>' : ''); });
+      sp[ch].forEach(function (x, k) { h += (k === 2 ? '<details class="more"><summary>More options (' + (sp[ch].length - 2) + ')</summary>' : '') + pickHtml(x, null, x.p.price ? '<div class="price"><span class="seen">Seen at ' + (ch === "S" ? "Prisma" : "K-Citymarket") + '</span> ' + esc(x.p.price) + '</div>' : ''); });
+      if (sp[ch].length > 2) h += '</details>';
     });
     var others = sp.other.filter(function (x) { return x.chains.some(function (ch) { return chainsShown().indexOf(ch) >= 0; }); });
     if (others.length) {
       h += '<div class="chainhead"><i style="background:linear-gradient(90deg,#00843d 50%,#e5531a 50%)"></i><h2>Well-known brands</h2></div>' +
         '<div class="small">Sold in most supermarkets. Prices are where we checked them.</div>';
-      others.forEach(function (x) {
+      others.forEach(function (x, k) {
+        if (k === 2) h += '<details class="more"><summary>More options (' + (others.length - 2) + ')</summary>';
         var pr = x.chains.map(function (ch) { return '<span class="pr"><i style="background:' + CHAINS[ch].color + '"></i>' + (ch === "S" ? "Prisma" : "K-Citymarket") + (x.prices[ch] ? " " + esc(x.prices[ch]) : "") + '</span>'; }).join("");
         h += pickHtml(x, false, '<div class="prices">' + pr + '</div>');
       });
+      if (others.length > 2) h += '</details>';
     }
 
     var OTHER = state.chain === "S" ? /\b(pirkka|k-menu)\b/i : state.chain === "K" ? /\b(coop|xtra|kotimaista)\b/i : /$^/;
@@ -496,7 +501,7 @@
     $app.classList.remove("bare"); updateChrome("list");
     var shown = chainsShown();
     var items = state.list.filter(function (l) { return shown.indexOf(l.chain) >= 0; });
-    var h = '<h1>My shopping <em>list</em></h1><p class="lead">Take it to the store and match the photos. ShelfSure doesn\'t sell anything: you buy in the store as usual.</p>';
+    var h = '<h1>My shopping <em>list</em></h1><div class="guide">📝 A note to take to the store, not an order. Match the photos on the shelf, then buy as usual.</div>';
     if (!items.length) {
       h += '<div class="empty">Your list is empty.<br><br>Open a product and tap <b>+ Save to my list</b>.<br><br><a class="btn" href="#/">Find products</a></div>';
     } else {
@@ -611,10 +616,10 @@
       '<div class="sec-label">It happened to them</div>' +
       '<div class="stories">' + STORIES.map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
       '<p class="small" style="margin:4px 0 0">Real stories from newcomers in Finland. Google Translate and AI were right there. It still happened.</p>' +
-      '<div class="sec-label">Questions</div>' +
+      '<div class="sec-label">FAQs</div>' +
       '<div class="group">' +
         '<details><summary>Can I buy things in ShelfSure?</summary><p>No. ShelfSure doesn\'t sell anything. My list is just a note to take to the store, and you buy there as usual.</p></details>' +
-        '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The AI helper only points you to these cards. It never invents products.</p></details>' +
+        '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The ✨ quick answers (AI) use only these cards, so they never invent products.</p></details>' +
         '<details><summary>What if the price in my store is different?</summary><p>Prices change with offers and between stores. Each card shows where and when we checked (Nov 2026). Use prices as a rough guide. The package you are looking for stays the same.</p></details>' +
         '<details><summary>Why S Group and K Group?</summary><p>S Group (Prisma, S-market, Alepa) and K Group (K-Market, K-Supermarket, K-Citymarket). Shops in the same family sell the same own brands. Lidl is not covered yet.</p></details>' +
         '<details><summary>Which products are covered?</summary><p>Everyday basics: milk, yogurt, quark, creams, butter, eggs, oats, flour, bread, oil, laundry and dishwashing products. More every month.</p></details>' +
