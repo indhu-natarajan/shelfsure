@@ -252,3 +252,7 @@ h1 em{font-style:italic;font-weight:600;color:#d9822b}
 .cstory b{display:block;color:var(--warn);font-size:13px;margin-bottom:2px}
 .swapline .need{color:var(--brand)}
 .swapline{font-size:20px!important}
+/* swap: own block, struck word then the right one below it */
+.swapline{padding-top:0!important}
+.swap{display:block;min-height:2.6em;margin-top:4px}
+.swap .new{position:static;display:block;transform:translateY(-4px);font-size:24px;line-height:1.2}
