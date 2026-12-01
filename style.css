@@ -256,3 +256,8 @@ h1 em{font-style:italic;font-weight:600;color:#d9822b}
 .swapline{padding-top:0!important}
 .swap{display:block;min-height:2.6em;margin-top:4px}
 .swap .new{position:static;display:block;transform:translateY(-4px);font-size:24px;line-height:1.2}
+.ob-dots i{cursor:pointer;height:10px;border-radius:5px}
+.ob-dots i:not(.on){width:10px}
+.ob-nav{display:flex;gap:8px}
+.ob-nav .btn.ghost{padding:13px 16px}
+.punch2{font-size:17px!important;font-weight:800;color:var(--brand)!important;margin-top:4px!important}

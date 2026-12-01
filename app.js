@@ -158,9 +158,10 @@
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">It happens to <em>all of us.</em></h1>' +
-          '<p>Real stories from newcomers we interviewed:</p>' +
+          '<p>Real stories from newcomers:</p>' +
           '<div class="stories">' + STORIES.slice(0, 4).map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
           '<p class="punch">Google Translate and AI were right there. <b>It still happened.</b></p>' +
+          '<p class="punch2">ShelfSure is here so it doesn\'t happen to you.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
@@ -173,7 +174,7 @@
           '<button class="btn wide big" id="obStart">Start</button>' +
         '</section>' +
       '</div>' +
-      '<div class="ob-foot"><div class="ob-dots" id="obDots"><i></i><i></i><i></i></div><button class="btn" id="obNext">Next</button></div>' +
+      '<div class="ob-foot"><div class="ob-dots" id="obDots"><i data-go="0" role="button" aria-label="Screen 1"></i><i data-go="1" role="button" aria-label="Screen 2"></i><i data-go="2" role="button" aria-label="Screen 3"></i></div><span class="ob-nav"><button class="btn ghost" id="obBack" aria-label="Back">←</button><button class="btn" id="obNext">Next</button></span></div>' +
       '</div>';
     var track = document.getElementById("obTrack");
     var dots = document.querySelectorAll("#obDots i");
@@ -183,9 +184,13 @@
       var i = idx();
       dots.forEach(function (d, j) { d.classList.toggle("on", j === i); });
       next.style.visibility = i === 2 ? "hidden" : "visible";
+      document.getElementById("obBack").style.visibility = i === 0 ? "hidden" : "visible";
       document.getElementById("obSkip").style.visibility = i === 2 ? "hidden" : "visible";
     }
     track.addEventListener("scroll", function () { window.requestAnimationFrame(paint); });
+    dots.forEach(function (d) { d.onclick = function () { track.scrollTo({ left: +d.getAttribute("data-go") * track.clientWidth, behavior: "smooth" }); }; });
+    document.getElementById("obBack").onclick = function () { track.scrollTo({ left: Math.max(0, idx() - 1) * track.clientWidth, behavior: "smooth" }); };
+    document.onkeydown = function (e) { if (!document.getElementById("obTrack")) { document.onkeydown = null; return; } if (e.key === "ArrowRight") next.onclick(); if (e.key === "ArrowLeft") document.getElementById("obBack").onclick(); };
     next.onclick = function () { track.scrollTo({ left: (idx() + 1) * track.clientWidth, behavior: "smooth" }); };
     document.getElementById("obSkip").onclick = function () { track.scrollTo({ left: 2 * track.clientWidth, behavior: "smooth" }); log("onboarding_skip", {}); };
     document.getElementById("obStart").onclick = function () {
@@ -545,7 +550,7 @@
       '</div>' +
       '<div class="sec-label">It happened to them</div>' +
       '<div class="stories">' + STORIES.map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
-      '<p class="small" style="margin:4px 0 0">Shared in our interviews with newcomers (Nov 2026). Google Translate and AI were right there. It still happened.</p>' +
+      '<p class="small" style="margin:4px 0 0">Real stories from newcomers in Finland. Google Translate and AI were right there. It still happened.</p>' +
       '<div class="sec-label">Questions</div>' +
       '<div class="group">' +
         '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The AI helper only points you to these cards. It never invents products.</p></details>' +
