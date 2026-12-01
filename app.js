@@ -18,7 +18,7 @@
     { icon: "🧂", text: "When her usual salt is sold out, any other brand makes the food too salty or too bland.", who: "1.5 years in Finland" },
     { icon: "🌽", text: "Bought potato starch instead of corn starch.", who: "4 years in Finland" }
   ];
-  var SWAPS = [["whipping cream", "cooking cream"], ["fat-free milk", "whole milk"], ["fabric softener", "laundry detergent"], ["bathroom drain cleaner", "kitchen drain cleaner"], ["dishwashing liquid", "rinse aid"]];
+  var SWAPS = [["For curry", "whipping cream", "cooking cream"], ["For chai", "fat-free milk", "whole milk"], ["For the wash", "fabric softener", "laundry detergent"], ["For the kitchen sink", "bathroom drain cleaner", "kitchen drain cleaner"], ["For the dishwasher", "dishwashing liquid", "rinse aid"]];
 
   // ---------- storage (safe) ----------
   function load(key, fallback) {
@@ -153,7 +153,7 @@
           '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
-          '<p class="swapline">Pick the <span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
+          '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the <span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
           '<p>ShelfSure is your friend in Finnish supermarkets: the real package, the Finnish words on it, and which one to take. No more burnt milk.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
@@ -202,8 +202,9 @@
       if (!document.body.contains(sw)) return clearInterval(swapTimer);
       si = (si + 1) % SWAPS.length;
       sw.classList.remove("go"); void sw.offsetWidth;
-      sw.querySelector(".old").textContent = SWAPS[si][0];
-      sw.querySelector(".new").textContent = SWAPS[si][1];
+      document.getElementById("swapNeed").textContent = SWAPS[si][0];
+      sw.querySelector(".old").textContent = SWAPS[si][1];
+      sw.querySelector(".new").textContent = SWAPS[si][2];
       sw.classList.add("go");
     }, 3200);
     setTimeout(function () { sw.classList.add("go"); }, 300);
