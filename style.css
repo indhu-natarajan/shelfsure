@@ -224,3 +224,8 @@ textarea{width:100%;min-height:80px;border-radius:14px;border:1px solid var(--li
 .pphotos figcaption{font-size:12px;font-weight:700;margin-top:4px;display:flex;align-items:center;gap:5px}
 .pphotos figcaption i{width:8px;height:8px;border-radius:50%}
 .pmore{margin-left:auto;align-self:center;border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:8px 12px;font-weight:700;font-size:14px}
+/* display type */
+h1,.ob h1,.cover .ttl h1{font-family:"Fraunces",Georgia,serif;font-weight:700;letter-spacing:-.015em}
+h1 em{font-style:italic;font-weight:600;color:#d9822b}
+.cover .ttl h1{font-size:30px}
+.ob h1{font-size:34px;line-height:1.08}

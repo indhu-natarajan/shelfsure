@@ -142,11 +142,11 @@
         '<section class="ob-slide">' +
           '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
-          '<h1>Pick the right product in Finnish supermarkets.</h1>' +
-          '<p>See the real package, the Finnish words printed on it, and which one to take. Made by a newcomer, for newcomers.</p>' +
+          '<h1>Shop like you\'ve lived here <em>for years.</em></h1>' +
+          '<p>Remember the friend who walked you through Prisma on day one? ShelfSure is that friend: the real package, the Finnish words on it, and which one to take.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
-          '<h1 style="margin-top:44px">So many lookalikes.</h1>' +
+          '<h1 style="margin-top:44px">So many <em>lookalikes.</em></h1>' +
           '<p>Same brand, same carton, sitting side by side. Only one Finnish word tells them apart.</p>' +
           '<div class="vs">' +
             '<figure class="yes"><img src="' + img("063") + '" alt="Ruokakerma, cooking cream"><figcaption><b>✓ Ruokakerma</b>Cooking cream. For curry and sauces.</figcaption></figure>' +
@@ -155,7 +155,7 @@
           '<p>Type what you need in English. ShelfSure shows you which one to pick and what not to confuse it with.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
-          '<h1 style="margin-top:44px">Two supermarket families.</h1>' +
+          '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
           '<p>Almost every supermarket you walk into belongs to one of these. Each has its own cheaper house brand. Big brands like Valio, Arla and LV are sold in both.</p>' +
           '<div class="fam info">' +
             '<div class="s"><span class="dot">S</span><span><strong>S Group</strong><small>' + CHAINS.S.stores + '<br>House brands: ' + CHAINS.S.own + '</small></span></div>' +
@@ -212,7 +212,7 @@
     $app.classList.remove("bare"); updateChrome("search");
     var cats = ["All"]; CARDS.forEach(function (c) { if (cats.indexOf(c.category) < 0) cats.push(c.category); });
     $view.innerHTML =
-      '<h1>What do you need?</h1>' +
+      '<h1>What do you <em>need?</em></h1>' +
       '<p class="lead">Type it in English. We show the real package and which one to take.</p>' +
       '<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>' +
       '<input id="q" type="text" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="milk, cooking cream, dish soap…" value="' + esc(q || "") + '">' +
@@ -372,12 +372,12 @@
     var last = load("ss_last_card", {});
     var bar = document.createElement("div"); bar.className = "instore";
     function done(msg) { bar.className = "instore done"; bar.innerHTML = msg; }
-    if (last.id === c.id && last.answered) { done("✓ Thanks! That helps the next newcomer."); }
+    if (last.id === c.id && last.answered) { done("✓ Found it. One less guess!"); }
     else {
       bar.innerHTML = '<span>In the store?<br><small style="font-weight:500;color:#5d6763">Tell us if the photos helped</small></span>' +
         '<button class="yes" data-r="found">✓ Found it</button><button class="no" data-r="notfound">Can\'t find</button>';
       bar.querySelectorAll("[data-r]").forEach(function (b) {
-        b.onclick = function () { answerShelf(c.id, b.getAttribute("data-r"), "card_bar"); done(b.getAttribute("data-r") === "found" ? "✓ Thanks! That helps the next newcomer." : "Thanks. We'll add more photos for this one."); };
+        b.onclick = function () { answerShelf(c.id, b.getAttribute("data-r"), "card_bar"); done(b.getAttribute("data-r") === "found" ? "✓ Found it. One less guess!" : "Noted. We'll add more photos for this one."); };
       });
     }
     document.body.appendChild(bar);
@@ -469,7 +469,7 @@
     var saved = load("ss_plan", "");
     $view.innerHTML =
       '<button class="backlink" id="pBack">← Search</button>' +
-      '<h1>Your shopping list</h1>' +
+      '<h1>Your shopping <em>list</em></h1>' +
       '<p class="lead">Type or paste your list, one item per line or separated by commas. We show the package to look for, for every item we cover.</p>' +
       '<textarea id="plan" rows="5" placeholder="milk&#10;eggs&#10;cooking cream&#10;bread&#10;laundry detergent">' + esc(saved) + '</textarea>' +
       '<button class="btn wide" id="planGo" style="margin-top:10px">Show me the packages</button>' +
@@ -516,7 +516,7 @@
     $app.classList.remove("bare"); updateChrome("info");
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     $view.innerHTML =
-      '<h1>About ShelfSure</h1>' +
+      '<h1>About <em>ShelfSure</em></h1>' +
       '<p class="lead">Finnish labels and dozens of lookalike packages make simple shopping hard when you are new here. In our interviews, every newcomer had bought the wrong product at least once: fat-free milk that burns when boiled, whipping cream instead of cooking cream, the wrong drain cleaner.</p>' +
       '<div class="group">' +
         '<a class="item" href="#" id="installRow"><span>📲 Add ShelfSure to your home screen</span><span>›</span></a>' +
