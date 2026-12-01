@@ -18,7 +18,7 @@
     { icon: "🧂", text: "When her usual salt is sold out, any other brand makes the food too salty or too bland.", who: "1.5 years in Finland" },
     { icon: "🌽", text: "Bought potato starch instead of corn starch.", who: "4 years in Finland" }
   ];
-  var SWAPS = [["whipping cream", "cooking cream"], ["fat-free milk", "milk you can boil"], ["fabric softener", "laundry detergent"], ["bathroom drain cleaner", "kitchen one"], ["rinse aid", "dishwasher tablets"]];
+  var SWAPS = [["whipping cream", "cooking cream"], ["fat-free milk", "whole milk"], ["fabric softener", "laundry detergent"], ["bathroom drain cleaner", "kitchen drain cleaner"], ["dishwashing liquid", "rinse aid"]];
 
   // ---------- storage (safe) ----------
   function load(key, fallback) {
