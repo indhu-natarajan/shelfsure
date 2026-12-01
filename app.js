@@ -181,12 +181,12 @@
       '<button class="ob-skip" id="obSkip">Skip</button>' +
       '<div class="ob-track" id="obTrack">' +
         '<section class="ob-slide">' +
-          '<div class="ob-logo"><img src="/icon.svg?v=2" alt="">ShelfSure</div>' +
+          '<div class="ob-logo"><img src="/icon.svg?v=2" alt=""><span>ShelfSure<small>Supermarket guide for newcomers</small></span></div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
+          '<p class="eyebrow2">Free guide to Finnish supermarket shelves</p>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
           '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the<span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
-          '<p>ShelfSure is your friend in Finnish supermarkets: the real package, the Finnish words on it, and which one to take. No more burnt milk.</p>' +
-          '<p class="guide">A free guide. Nothing to buy here: you shop in the store as usual.</p>' +
+          '<p>See the real package, the Finnish words on it, and which one to take. Then shop in the store as usual. Nothing to buy here.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">It happens to <em>all of us.</em></h1>' +

@@ -307,3 +307,8 @@ details.more>summary::-webkit-details-marker{display:none}
 details.more[open]>summary{margin-bottom:4px}
 .price .seen{font-size:12px;font-weight:600;color:var(--muted)}
 .guide{background:var(--brand-soft);color:var(--brand)!important;border-radius:12px;padding:10px 12px;font-size:15px!important;font-weight:600}
+.ob-logo span{display:flex;flex-direction:column;line-height:1.1}
+.ob-logo small{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.eyebrow2{font-size:12px!important;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brand-2)!important;margin:14px 0 -6px!important}
+.collage{height:250px;margin:12px 0 4px}
+.collage img{height:210px}
