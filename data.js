@@ -1,4 +1,4 @@
-// ShelfSure product cards, curated from Indhu's own photos.
+// PickRight product cards, curated from Indhu's own photos.
 // K = K Group (K-Citymarket, K-Market) prices seen 28 Nov 2026 at K-Citymarket.
 // S = S Group (Prisma, S-market, Alepa) prices seen 29 Nov 2026 at Prisma.
 // role: "pick" = everyday pick, "budget" = cheapest own brand, "option" = other good option.

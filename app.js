@@ -181,7 +181,7 @@
       '<button class="ob-skip" id="obSkip">Skip</button>' +
       '<div class="ob-track" id="obTrack">' +
         '<section class="ob-slide">' +
-          '<div class="ob-logo"><img src="/icon.svg?v=2" alt=""><span>ShelfSure<small>Supermarket guide for newcomers</small></span></div>' +
+          '<div class="ob-logo"><img src="/icon.svg?v=2" alt=""><span>PickRight<small>Supermarket guide for newcomers</small></span></div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
           '<p class="eyebrow2">Free guide to Finnish supermarket shelves</p>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
@@ -193,7 +193,7 @@
           '<p>Real stories from newcomers:</p>' +
           '<div class="stories">' + STORIES.slice(0, 4).map(function (st) { return '<div class="story"><span>' + st.icon + '</span><div><p>' + st.text + '</p><small>' + st.who + '</small></div></div>'; }).join("") + '</div>' +
           '<p class="punch">Google Translate and AI were right there. <b>It still happened.</b></p>' +
-          '<p class="punch2">ShelfSure is here so it doesn\'t happen to you.</p>' +
+          '<p class="punch2">PickRight is here so it doesn\'t happen to you.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
@@ -313,7 +313,7 @@
       var qn = qnote(v);
       box.innerHTML = (qn ? '<div class="qnote">💡 ' + esc(qn) + '</div>' : '') + (res.length
         ? '<div class="sec-label">' + res.length + (res.length === 1 ? ' match' : ' matches') + '</div><div class="grid" id="grid">' + tiles(res) + '</div>'
-        : '<div class="empty" id="none">Not in ShelfSure yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>');
+        : '<div class="empty" id="none">Not in PickRight yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>');
       bindTiles(box);
       clearTimeout(aiTimer);
       var needQ = v.trim().split(/\s+/).length >= 2 || !res.length;
@@ -418,9 +418,9 @@
 
     document.getElementById("shareBtn").onclick = function () {
       var url = location.origin + "/?s=share#/card/" + c.id;
-      var text = c.name + " in Finnish stores = " + c.fi + ". See which one to pick, found with ShelfSure (for newcomers in Finland):";
+      var text = c.name + " in Finnish stores = " + c.fi + ". See which one to pick, found with PickRight (for newcomers in Finland):";
       log("share_card", { id: c.id });
-      if (navigator.share) navigator.share({ title: "ShelfSure: " + c.name, text: text, url: url }).catch(function () {});
+      if (navigator.share) navigator.share({ title: "PickRight: " + c.name, text: text, url: url }).catch(function () {});
       else window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank");
     };
     $view.querySelectorAll("[data-add]").forEach(function (b) {
@@ -517,7 +517,7 @@
       }).join("");
       h += '<h2>Anything confusing?</h2><textarea id="fb" placeholder="Optional. E.g. the price was different, I couldn\'t find it…"></textarea>' +
         '<p style="display:flex;gap:10px"><button class="btn" id="sendFb">Send feedback</button><button class="btn ghost" id="clear">Clear list</button></p>' +
-        '<p class="small">Or email <a href="mailto:' + CONTACT + '?subject=ShelfSure%20feedback">' + CONTACT + '</a></p>';
+        '<p class="small">Or email <a href="mailto:' + CONTACT + '?subject=PickRight%20feedback">' + CONTACT + '</a></p>';
     }
     $view.innerHTML = h;
     $view.querySelectorAll("[data-open]").forEach(function (im) { im.onclick = function () { go("#/card/" + im.getAttribute("data-open")); }; });
@@ -564,7 +564,7 @@
       var found = [], missing = [];
       items.forEach(function (it) { var r = localSearch(it); if (r.length) found.push({ q: it, c: r[0] }); else missing.push(it); });
       var shown = chainsShown();
-      var h = '<div class="sec-label">' + found.length + ' of ' + items.length + ' items in ShelfSure</div>';
+      var h = '<div class="sec-label">' + found.length + ' of ' + items.length + ' items in PickRight</div>';
       h += found.map(function (f) {
         var c = f.c;
         var qn = qnote(f.q);
@@ -574,7 +574,7 @@
             return p ? '<figure><img src="' + img(p.photo) + '" alt="" data-zoom="' + p.photo + '"><figcaption><i style="background:' + CHAINS[ch].color + '"></i>' + CHAINS[ch].short + '</figcaption></figure>' : '';
           }).join("") + '<button class="pmore" data-card="' + c.id + '">All options ›</button></div></div>';
       }).join("");
-      if (missing.length) h += '<div class="empty" style="text-align:left;margin-top:12px"><b>Not covered yet:</b> ' + missing.map(esc).join(", ") + '<br><span class="small">ShelfSure covers everyday basics for now. We note what people ask for and add the most wanted next.</span></div>';
+      if (missing.length) h += '<div class="empty" style="text-align:left;margin-top:12px"><b>Not covered yet:</b> ' + missing.map(esc).join(", ") + '<br><span class="small">PickRight covers everyday basics for now. We note what people ask for and add the most wanted next.</span></div>';
       if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Save these to my list</button>';
       var out = document.getElementById("planOut"); out.innerHTML = h;
       bindTiles(out);
@@ -606,10 +606,10 @@
     $app.classList.remove("bare"); updateChrome("info");
     var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
     $view.innerHTML =
-      '<h1>About <em>ShelfSure</em></h1>' +
+      '<h1>About <em>PickRight</em></h1>' +
       '<p class="lead">Finnish labels and dozens of lookalike packages make simple shopping hard when you are new here. In our interviews, every newcomer had bought the wrong product at least once.</p>' +
       '<div class="group">' +
-        '<a class="item" href="#" id="installRow"><span>📲 Add ShelfSure to your home screen</span><span>›</span></a>' +
+        '<a class="item" href="#" id="installRow"><span>📲 Add PickRight to your home screen</span><span>›</span></a>' +
         '<button class="item" id="storeRow"><span>🏪 Show picks for</span><span class="small">' + (state.chain === "B" ? "S + K" : CHAINS[state.chain] ? CHAINS[state.chain].short : "") + ' ›</span></button>' +
         '<button class="item" id="introRow"><span>👋 See the intro again</span><span>›</span></button>' +
       '</div>' +
@@ -618,7 +618,7 @@
       '<p class="small" style="margin:4px 0 0">Real stories from newcomers in Finland. Google Translate and AI were right there. It still happened.</p>' +
       '<div class="sec-label">FAQs</div>' +
       '<div class="group">' +
-        '<details><summary>Can I buy things in ShelfSure?</summary><p>No. ShelfSure doesn\'t sell anything. My list is just a note to take to the store, and you buy there as usual.</p></details>' +
+        '<details><summary>Can I buy things in PickRight?</summary><p>No. PickRight doesn\'t sell anything. My list is just a note to take to the store, and you buy there as usual.</p></details>' +
         '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The ✨ quick answers (AI) use only these cards, so they never invent products.</p></details>' +
         '<details><summary>What if the price in my store is different?</summary><p>Prices change with offers and between stores. Each card shows where and when we checked (Nov 2026). Use prices as a rough guide. The package you are looking for stays the same.</p></details>' +
         '<details><summary>Why S Group and K Group?</summary><p>S Group (Prisma, S-market, Alepa) and K Group (K-Market, K-Supermarket, K-Citymarket). Shops in the same family sell the same own brands. Lidl is not covered yet.</p></details>' +
@@ -626,7 +626,7 @@
         '<details><summary>Do I need an account?</summary><p>No account, no name, no phone number. We only count anonymous taps (like "Found it") to improve the cards.</p></details>' +
       '</div>' +
       '<div class="sec-label">Feedback</div>' +
-      '<div class="group"><a class="item" href="mailto:' + CONTACT + '?subject=ShelfSure%20feedback"><span>✉️ ' + CONTACT + '</span><span>›</span></a></div>' +
+      '<div class="group"><a class="item" href="mailto:' + CONTACT + '?subject=PickRight%20feedback"><span>✉️ ' + CONTACT + '</span><span>›</span></a></div>' +
       '<p class="small" style="text-align:center;margin-top:24px">Made by a newcomer, for newcomers in Finland.</p>';
     document.getElementById("storeRow").onclick = openStoreSheet;
     document.getElementById("introRow").onclick = function () { go("#/welcome"); };
@@ -636,7 +636,7 @@
       sheet('<h2>Add to your home screen</h2>' +
         (isIOS ? '<p>In Safari, tap the <b>Share</b> button (square with an arrow), then <b>Add to Home Screen</b>.</p>'
                : '<p>In Chrome, tap the <b>⋮</b> menu, then <b>Add to Home screen</b> or <b>Install app</b>.</p>') +
-        '<p class="small">ShelfSure then opens full-screen like any other app.</p><button class="btn wide" id="okInstall">Got it</button>',
+        '<p class="small">PickRight then opens full-screen like any other app.</p><button class="btn wide" id="okInstall">Got it</button>',
         function (s) { s.querySelector("#okInstall").onclick = clearSheet; });
       log("install_help", { ios: isIOS });
     };

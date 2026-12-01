@@ -1,7 +1,7 @@
-# ShelfSure
+# PickRight (formerly ShelfSure)
 
 **Shop like you've lived here for years.**
-ShelfSure helps newcomers in Finland pick the right everyday product in a Finnish supermarket. It shows the real package, the Finnish words printed on it, and which one to take, at both S Group and K Group stores.
+PickRight helps newcomers in Finland pick the right everyday product in a Finnish supermarket. It shows the real package, the Finnish words printed on it, and which one to take, at both S Group and K Group stores.
 
 Live app: **https://shelfsure-six.vercel.app** (works best on a phone; can be added to the home screen)
 
@@ -16,7 +16,7 @@ Existing tools don't close the gap:
 - **ChatGPT / Gemini** guess what is on a Finnish shelf and sometimes invent products. Getting a sure answer takes several back-and-forth messages and photos.
 - **Store apps** (K-Ruoka, S-kaupat) show long half-Finnish result lists. A search for "cream" returns 40+ items.
 
-ShelfSure is the friend's walkthrough, in your pocket.
+PickRight is the friend's walkthrough, in your pocket.
 
 ## Who it is for
 

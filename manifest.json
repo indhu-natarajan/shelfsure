@@ -1,6 +1,6 @@
 {
-  "name": "ShelfSure",
-  "short_name": "ShelfSure",
+  "name": "PickRight",
+  "short_name": "PickRight",
   "description": "Pick the right product in Finnish supermarkets.",
   "start_url": "/",
   "display": "standalone",
