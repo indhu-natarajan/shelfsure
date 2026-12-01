@@ -411,43 +411,88 @@ window.CARDS = [
   ]
 },
 {
-  id: "laundry", name: "Laundry detergent", fi: "Pyykinpesuneste / -jauhe", category: "Cleaning", hero: "800", cover: ["762","783","724"],
-  aliases: ["laundry","detergent","laundry detergent","washing liquid","washing powder","pyykinpesuneste","pyykinpesuaine","color detergent","white clothes","black clothes","dark clothes","wool"],
-  summary: "Most people just need a COLOUR detergent (KIRJO / COLOR) for everyday mixed loads. Take WHITE / VALKO only for pure whites, BLACK / TUMMA for darks. Comes as liquid (neste) or powder (jauhe). HUUHTELUAINE is fabric softener, not detergent!",
+  id: "laundry", name: "Laundry liquid", fi: "Pyykinpesuneste", category: "Cleaning", hero: "762", cover: ["762","783","813"],
+  aliases: ["laundry","detergent","laundry detergent","laundry liquid","liquid detergent","washing liquid","pyykinpesuneste","pyykinpesuaine","color detergent","colour detergent","white clothes","black clothes","dark clothes","wool","silk","omo","lv","serto","erisan","luvil"],
+  summary: "Most people just need a COLOUR detergent (KIRJO / COLOR) for everyday mixed loads. Take WHITE / VALKO only for pure whites, BLACK / TUMMA for darks. HUUHTELUAINE is fabric softener, not detergent! Big brands (LV, Serto, OMO, Erisan) are sold in both chains.",
   words: [
-    ["pyykinpesuneste / -aine", "laundry liquid / detergent"],
-    ["pyykinpesujauhe", "washing powder"],
+    ["pyykinpesuneste", "laundry liquid"],
     ["kirjo / color", "for coloured clothes"],
     ["valko / white", "for white clothes"],
     ["tumma / black", "for dark clothes"],
     ["villa & silkki", "wool & silk"],
     ["hajusteeton", "fragrance-free"],
+    ["sensitive", "mild, for sensitive skin"],
     ["huuhteluaine", "FABRIC SOFTENER (not detergent)"]
   ],
   tips: [
     "Wash dark and light clothes separately, new clothes can bleed colour.",
-    "A colour-catcher sheet helps with mixed loads (see Colour catcher)."
+    "A colour-catcher sheet helps with mixed loads (see Colour catcher).",
+    "Prefer powder? See the Washing powder card."
   ],
   picks: {
     K: [
       { role:"pick", group:"Coloured clothes (most loads)", name:"LV Color pyykinpesuneste 750 ml", price:"4.59 €", photo:"762" },
       { role:"budget", group:"Coloured clothes (most loads)", name:"Pirkka kirjo pyykinpesuaine 900 ml", price:"2.55 €", photo:"800" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Serto Kirjo pyykinpesuneste", price:"", photo:"730" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"OMO Color", price:"", photo:"760" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Erisan Kirjo, fragrance-free", price:"", photo:"796" },
       { role:"option", group:"White clothes only", name:"LV White 750 ml", price:"4.95 €", photo:"783" },
-      { role:"option", group:"Dark clothes", name:"Pirkka tumma (darks) 900 ml", price:"2.55 €", photo:"724" },
+      { role:"option", group:"White clothes only", name:"Serto Valko", price:"", photo:"780" },
+      { role:"option", group:"Dark clothes", name:"Pirkka tumma 900 ml", price:"2.55 €", photo:"724" },
+      { role:"option", group:"Dark clothes", name:"LV Black", price:"", photo:"813" },
+      { role:"option", group:"Dark clothes", name:"Serto Tumma", price:"", photo:"811" },
+      { role:"option", group:"Dark clothes", name:"Luvil Intense Black", price:"", photo:"748" },
       { role:"option", group:"Wool & silk", name:"Pirkka villa & silkki 750 ml", price:"3.19 €", photo:"814" }
     ],
     S: [
-      { role:"pick", group:"Coloured clothes (most loads)", name:"Serto Sooda washing powder (kirjo)", price:"5.25 €", photo:"348" },
-      { role:"budget", group:"Coloured clothes (most loads)", name:"Xtra pyykinpesuneste color sensitive 2 l", price:"3.05 €" },
-      { role:"option", group:"White clothes only", name:"Coop White pyykinpesuneste 1 l", price:"2.69 €", photo:"332" },
-      { role:"option", group:"Dark clothes", name:"Coop Black pyykinpesuneste 1 l", price:"2.69 €", photo:"339" }
+      { role:"pick", group:"Coloured clothes (most loads)", name:"Coop Color 1 l", price:"", photo:"325" },
+      { role:"budget", group:"Coloured clothes (most loads)", name:"Xtra Sensitive Color 2 l", price:"3.05 €", photo:"318" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Xtra Color", price:"", photo:"320" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color Sensitive 1 l", price:"", photo:"322" },
+      { role:"option", group:"White clothes only", name:"Coop White 1 l", price:"2.69 €", photo:"332" },
+      { role:"option", group:"Dark clothes", name:"Coop Black 1 l", price:"2.69 €", photo:"339" },
+      { role:"option", group:"Wool & silk", name:"Wool & Silk liquid", price:"3.19 €", photo:"342" }
     ]
   },
   lookalikes: [
-    { name:"Huuhteluaine (fabric softener)", why:"Same bottles, same aisle, softens, doesn't clean", photo:"432" },
+    { name:"Huuhteluaine (fabric softener)", why:"Same bottles, same aisle. Softens, doesn't clean", photo:"432" },
     { name:"Serto huuhteluaine", why:"Fabric softener", photo:"438" },
     { name:"Pyykkietikka", why:"Laundry vinegar, not detergent", photo:"755" },
     { name:"Pirkka sportti", why:"Detergent for sportswear only", photo:"759" }
+  ]
+},
+{
+  id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["348","786","338"],
+  aliases: ["laundry","laundry powder","washing powder","detergent powder","powder detergent","powder","pyykinpesujauhe","sooda","omo powder","serto sooda"],
+  summary: "Same rule as liquids: KIRJO / COLOR for everyday coloured loads, VALKO / WHITE for whites only. HAJUSTEETON = no perfume, good for sensitive skin. Powder comes in a cardboard box.",
+  words: [
+    ["pyykinpesujauhe", "washing powder"],
+    ["kirjo / color", "for coloured clothes"],
+    ["valko / white", "for white clothes"],
+    ["hajusteeton", "fragrance-free"],
+    ["sensitive", "mild, for sensitive skin"]
+  ],
+  tips: [
+    "The number of washes (e.g. 26 or 28) is printed on the box. Compare that, not just the price.",
+    "Prefer liquid? See the Laundry liquid card."
+  ],
+  picks: {
+    K: [
+      { role:"pick", group:"Coloured clothes (most loads)", name:"OMO Color washing powder", price:"", photo:"786" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Luvil Classic Regular", price:"", photo:"770" },
+      { role:"option", group:"Fragrance-free", name:"Serto Sooda hajusteeton", price:"", photo:"809" }
+    ],
+    S: [
+      { role:"pick", group:"Coloured clothes (most loads)", name:"Serto Sooda Kirjo", price:"5.25 €", photo:"348" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color washing powder", price:"", photo:"338" },
+      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color Sensitive washing powder", price:"", photo:"337" },
+      { role:"option", group:"White clothes only", name:"Serto Sooda Valko", price:"5.25 €", photo:"349" },
+      { role:"option", group:"White clothes only", name:"Coop White Sensitive washing powder", price:"", photo:"344" },
+      { role:"option", group:"Fragrance-free", name:"Serto Sooda hajusteeton", price:"5.25 €", photo:"351" }
+    ]
+  },
+  lookalikes: [
+    { name:"Stain remover powder", why:"Powder added to the wash, but it is not detergent", photo:"415" }
   ]
 },
 {
