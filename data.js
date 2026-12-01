@@ -318,35 +318,42 @@ window.CARDS = [
   ]
 },
 {
-  id: "flour", name: "Wheat flour", fi: "Vehnäjauho", category: "Baking", hero: "469",
-  story: "A newcomer bought potato starch (perunajauho) instead of corn starch.",
-  aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","maida","atta","whole wheat flour","bread flour","baking"],
-  summary: "Wheat flour = VEHNÄJAUHO. Different types are for different baking, and potato starch looks similar.",
+  id: "flour", name: "Wheat flour (and atta)", fi: "Vehnäjauho", category: "Baking", hero: "469", cover: ["469","182","195"],
+  story: "A newcomer bought potato starch (perunajauho) instead of corn starch. Another, 1.5 years here, still isn't sure which flour to buy for chapatis.",
+  aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","plain flour","maida","atta","chapati flour","chapati","roti","roti flour","puri","whole wheat flour","wholewheat flour","bread flour","baking","cake flour"],
+  summary: "Plain wheat flour for cooking and baking = PUOLIKARKEA VEHNÄJAUHO (semi-coarse). Looking for ATTA for chapatis? Atta is WHOLE-WHEAT flour: in Finnish look for TÄYSJYVÄVEHNÄJAUHO or GRAHAMJAUHO. We haven't photographed those yet.",
   words: [
     ["vehnäjauho", "wheat flour"],
-    ["puolikarkea", "semi-coarse (everyday)"],
+    ["puolikarkea", "semi-coarse: everyday cooking & baking"],
     ["erikoisvehnäjauho", "'special' wheat flour for yeast baking"],
-    ["täysjyvä", "wholegrain"],
+    ["täysjyvä / grahamjauho", "WHOLE-WHEAT (closest to atta)"],
+    ["kakkuvehnäjauho", "CAKE flour (finer)"],
     ["sämpyläjauho / hiivaleipäjauho", "ready flour MIX for buns / bread"],
     ["perunajauho", "POTATO STARCH (not flour)"]
   ],
   tips: [
-    "Atta for chapatis is not covered yet, ask a friend who cooks chapatis often.",
+    "Atta (chapati flour) = whole-wheat flour. The everyday white flour here is closer to maida.",
+    "Indian grocery stores also sell atta under Indian brands.",
     "Sämpyläjauho is a mix with other grains, not plain flour."
   ],
   picks: {
     K: [
-      { role:"pick", name:"Pirkka erikoisvehnäjauho 2 kg", price:"1.69 €", photo:"195" },
+      { role:"pick", name:"Myllyn Paras puolikarkea vehnäjauho 2 kg", price:"", photo:"182" },
+      { role:"budget", name:"K-Menu vehnäjauho 2 kg", price:"0.85 €", photo:"185" },
+      { role:"option", name:"Pirkka erikoisvehnäjauho 2 kg", price:"1.69 €", photo:"195" },
+      { role:"option", name:"Myllärin Vehnäjauho 2.0, puolikarkea 2 kg", price:"", photo:"180" },
       { role:"option", name:"Sunnuntai erikoisvehnäjauho 2 kg", price:"2.79 €", photo:"179" },
       { role:"option", name:"Luomu vehnäjauho (organic)", price:"3.89 €", photo:"194" }
     ],
     S: [
       { role:"pick", name:"Kotimaista puolikarkea vehnäjauho 2 kg", price:"1.19 €", photo:"469" },
       { role:"budget", name:"Xtra vehnäjauho 2 kg", price:"0.84 €", photo:"480" },
-      { role:"option", name:"Kotimaista erikoisvehnäjauho 2 kg", price:"1.65 €", photo:"483" }
+      { role:"option", name:"Kotimaista erikoisvehnäjauho 2 kg", price:"1.65 €", photo:"483" },
+      { role:"option", name:"Artesaani vehnäjauho 2 kg", price:"4.99 €", photo:"479" }
     ]
   },
   lookalikes: [
+    { name:"Sunnuntai kakkuvehnäjauho", why:"CAKE flour, same shelf, finer", photo:"207" },
     { name:"Hiivaleipäjauho", why:"Bread flour MIX, not plain flour", photo:"197" },
     { name:"Sämpyläjauho", why:"Bun flour MIX", photo:"476" }
   ]
