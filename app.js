@@ -186,7 +186,7 @@
           '<p class="eyebrow2">Free guide to Finnish supermarket shelves</p>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
           '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the<span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
-          '<p>See the real package, the Finnish words on it, and which one to take. Then shop in the store as usual. Nothing to buy here.</p>' +
+          '<p>Not a shopping app. Your pocket guide at the shelf, so you pick the right product every time you shop.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">It happens to <em>all of us.</em></h1>' +
