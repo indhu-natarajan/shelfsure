@@ -44,15 +44,17 @@ module.exports = async function handler(req, res) {
   const ids = catalogue.map(c => c.id);
   const prompt =
 `You help newcomers in Finland pick everyday products in Finnish supermarkets.
-Here are the ONLY product cards that exist (id, name, Finnish name, aliases):
-${catalogue.map(c => `- ${c.id}: ${c.name} (${c.fi}) — ${(c.aliases || []).join(", ")}`).join("\n")}
+Here are the ONLY product cards that exist (id, name, Finnish name, aliases, summary):
+${catalogue.map(c => `- ${c.id}: ${c.name} (${c.fi}). Aliases: ${(c.aliases || []).join(", ")}. Summary: ${c.summary || ""}`).join("\n")}
 
 User request: "${query}"
 
 Rules:
 - Choose up to 3 card ids from the list above that best answer the request, best first. Never invent ids.
-- If nothing fits, return an empty list.
-- Write ONE short, friendly sentence (max 25 words) in plain English telling them which card to open and why. Do not mention brands or prices. Do not give medical advice.
+- If nothing fits, return an empty list and an empty reply.
+- If the request names a use or a need (e.g. "cream for Indian sweets", "milk for chai"), write ONE short sentence (max 25 words) that answers it directly: the product type and the Finnish word to look for on the pack. Use only facts from the card summaries.
+- If the request is just a product name (e.g. "milk", "laundry"), return an empty reply.
+- Never say "open the card". No brands, no prices, no medical advice, no dashes.
 Reply with JSON only: {"ids": ["..."], "reply": "..."}`;
 
   try {

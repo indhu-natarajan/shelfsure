@@ -454,7 +454,7 @@ window.CARDS = [
 },
 {
   id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["346","786","348"],
-  aliases: ["laundry","laundry powder","washing powder","detergent powder","powder detergent","powder","pyykinpesujauhe","sooda","omo powder","serto sooda"],
+  aliases: ["laundry","laundry detergent","detergent","laundry powder","washing powder","detergent powder","powder detergent","powder","pyykinpesujauhe","sooda","omo powder","serto sooda"],
   summary: "Same rule as liquids: KIRJO / COLOR for everyday coloured loads, VALKO / WHITE for whites only. HAJUSTEETON = no perfume, good for sensitive skin. Powder comes in a cardboard box.",
   words: [
     ["pyykinpesujauhe", "washing powder"],

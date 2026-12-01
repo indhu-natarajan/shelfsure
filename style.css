@@ -292,3 +292,9 @@ details.cstory[open] summary{margin-bottom:4px}
 .tips.top li{display:block!important;width:auto!important}
 .swap .new{transform:none!important}
 .swap{gap:0 8px!important}
+html,body{overflow-x:clip}
+.top{position:-webkit-sticky;position:sticky}
+.instore{z-index:25!important}
+.tabs{z-index:26!important}
+.lidl{background:#fff;border:1px dashed var(--line);border-radius:16px;padding:12px 14px;font-size:15px;color:var(--muted);margin:4px 0 14px}
+.lidl b{color:var(--ink)}

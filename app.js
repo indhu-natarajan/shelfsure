@@ -94,7 +94,7 @@
     document.getElementById("listCount").textContent = n ? n : "";
     var chip = document.getElementById("chainChip");
     if (state.chain === "K" || state.chain === "S") chip.innerHTML = '<i style="background:' + CHAINS[state.chain].color + '"></i>' + CHAINS[state.chain].short + ' ▾';
-    else chip.innerHTML = '<i style="background:#00843d"></i><i style="background:#e5531a;margin-left:-4px"></i>S + K ▾';
+    else chip.innerHTML = 'Both stores ▾';
     document.querySelectorAll(".tabs a").forEach(function (a) { a.classList.toggle("on", a.getAttribute("data-tab") === tab); });
   }
 
@@ -165,7 +165,7 @@
     return out.filter(function (o) { return o.score >= top * 0.3; }).slice(0, 6).map(function (o) { return o.card; });
   }
   function askAI(q) {
-    var catalogue = CARDS.map(function (c) { return { id: c.id, name: c.name, fi: c.fi, aliases: c.aliases.slice(0, 8) }; });
+    var catalogue = CARDS.map(function (c) { return { id: c.id, name: c.name, fi: c.fi, aliases: c.aliases.slice(0, 8), summary: (c.summary || '').replace(/\[\[[^|]+\|([^\]]+)\]\]/g, '$1').slice(0, 300) }; });
     return fetch("/api/ask", {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ query: q, chain: state.chain === "B" ? null : state.chain, catalogue: catalogue })
@@ -196,12 +196,12 @@
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
-          '<p>Almost every supermarket you walk into belongs to one of these. Each has its own cheaper house brand. Well-known brands are sold in both.</p>' +
+          '<p>Most supermarkets you walk into belong to one of these. Each has its own cheaper house brand.</p>' +
           '<div class="fam info">' +
             '<div class="s"><span class="dot">S</span><span><strong>S Group</strong><small>' + CHAINS.S.stores + '<br>House brands: ' + CHAINS.S.own + '</small></span></div>' +
             '<div class="k"><span class="dot">K</span><span><strong>K Group</strong><small>' + CHAINS.K.stores + '<br>House brands: ' + CHAINS.K.own + '</small></span></div>' +
           '</div>' +
-          '<p>Every product shows what to pick in both, so it works wherever you shop. <span class="small">Lidl is coming later.</span></p>' +
+          '<div class="lidl"><b>Shopping at Lidl?</b> Lidl has its own house brands, which we haven\'t covered yet. But you\'ll find many of the same well-known brands, like Valio and Arla. Look for them under <b>Well-known brands</b> on each card.</div>' +
           '<button class="btn wide big" id="obStart">Start</button>' +
         '</section>' +
       '</div>' +
@@ -315,7 +315,9 @@
         : '<div class="empty" id="none">Not in ShelfSure yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>');
       bindTiles(box);
       clearTimeout(aiTimer);
-      if (v.length >= 3 && v !== lastAI) aiTimer = setTimeout(function () { runAI(v, res); }, aiNow ? 0 : 900);
+      var needQ = v.trim().split(/\s+/).length >= 2 || !res.length;
+      if (needQ && v.length >= 3 && v !== lastAI) aiTimer = setTimeout(function () { runAI(v, res); }, aiNow ? 0 : 900);
+      else if (!needQ) { ans.innerHTML = ''; lastAI = ''; }
     }
     function runAI(v, res) {
       lastAI = v;
@@ -324,9 +326,9 @@
       log("search", { q: v, local_hits: res.slice(0, 3).map(function (c) { return c.id; }) });
       askAI(v).then(function (r) {
         var a = document.getElementById("answer"); if (!a || v !== lastAI) return;
-        if (!r || !r.reply) { a.innerHTML = ""; return; }
+        if (!r || (!r.reply && !(r.ids || []).length)) { a.innerHTML = ""; return; }
         var ids = (r.ids || []).filter(card);
-        a.innerHTML = '<div class="ai"><div class="ai-head">✨ AI helper</div><div class="ai-body">' + esc(r.reply.replace(/\s—\s/g, ", ")) + '</div><div class="ai-foot">Answers only from our checked product cards. No guessing.</div></div>';
+        a.innerHTML = r.reply ? '<div class="ai"><div class="ai-head">✨ Quick answer</div><div class="ai-body">' + esc(r.reply.replace(/\s[—–-]\s/g, ", ")) + '</div><div class="ai-foot">Based only on our checked product cards.</div></div>' : "";
         if (ids.length) {
           var merged = ids.map(card); res.forEach(function (c) { if (merged.indexOf(c) < 0) merged.push(c); });
           var box = document.getElementById("results");
@@ -366,7 +368,7 @@
         '<div class="body">' + (label === false ? '' : '<span class="badge ' + role + '">' + (label || ROLE_LABEL[role]) + '</span>') +
         '<div class="name">' + esc(p.name) + '</div>' + priceHtml +
         (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
-        '<button class="add ' + (inList(p.name, ch) ? "added" : "") + '" data-add="' + ch + ':' + x.i + '">' + (inList(p.name, ch) ? "✓ In my list" : "+ Add to list") + '</button>' +
+        '<button class="add ' + (inList(p.name, ch) ? "added" : "") + '" data-add="' + ch + ':' + x.i + '">' + (inList(p.name, ch) ? "✓ Saved" : "+ Save to my list") + '</button>' +
         '</div></div>';
     }
     chainsShown().forEach(function (ch) {
@@ -377,8 +379,8 @@
     });
     var others = sp.other.filter(function (x) { return x.chains.some(function (ch) { return chainsShown().indexOf(ch) >= 0; }); });
     if (others.length) {
-      h += '<div class="chainhead"><i style="background:linear-gradient(90deg,#00843d 50%,#e5531a 50%)"></i><h2>Other brands</h2></div>' +
-        '<div class="small">Brands like these are sold in many stores. Dots show where we saw them.</div>';
+      h += '<div class="chainhead"><i style="background:linear-gradient(90deg,#00843d 50%,#e5531a 50%)"></i><h2>Well-known brands</h2></div>' +
+        '<div class="small">Sold in most supermarkets. Dots show where we checked the price.</div>';
       others.forEach(function (x) {
         var pr = x.chains.map(function (ch) { return '<span class="pr"><i style="background:' + CHAINS[ch].color + '"></i>' + (x.prices[ch] ? esc(x.prices[ch]) : CHAINS[ch].short) + '</span>'; }).join("");
         h += pickHtml(x, x.p.role === "pick" ? null : false, '<div class="prices">' + pr + '</div>');
@@ -410,11 +412,11 @@
         var parts = b.getAttribute("data-add").split(":"); var ch = parts[0]; var p = c.picks[ch][+parts[1]];
         if (inList(p.name, ch)) {
           state.list = state.list.filter(function (l) { return !(l.name === p.name && l.chain === ch); });
-          b.classList.remove("added"); b.textContent = "+ Add to list";
+          b.classList.remove("added"); b.textContent = "+ Save to my list";
           log("remove_from_list", { id: c.id, name: p.name });
         } else {
           state.list.push({ cardId: c.id, cardName: c.name, name: p.name, photo: p.photo, price: p.price, chain: ch, status: null });
-          b.classList.add("added"); b.textContent = "✓ In my list"; toast("Added to My list");
+          b.classList.add("added"); b.textContent = "✓ Saved"; toast("Saved to My list");
           log("add_to_list", { id: c.id, name: p.name, role: p.role });
         }
         save("ss_list", state.list); updateChrome("search");
@@ -483,9 +485,9 @@
     $app.classList.remove("bare"); updateChrome("list");
     var shown = chainsShown();
     var items = state.list.filter(function (l) { return shown.indexOf(l.chain) >= 0; });
-    var h = '<h1>My list</h1><p class="lead">Show this in the store and match the photos.</p>';
+    var h = '<h1>My shopping <em>list</em></h1><p class="lead">Take it to the store and match the photos. ShelfSure doesn\'t sell anything: you buy in the store as usual.</p>';
     if (!items.length) {
-      h += '<div class="empty">Your list is empty.<br><br>Open a product and tap <b>+ Add to list</b>.<br><br><a class="btn" href="#/">Find products</a></div>';
+      h += '<div class="empty">Your list is empty.<br><br>Open a product and tap <b>+ Save to my list</b>.<br><br><a class="btn" href="#/">Find products</a></div>';
     } else {
       h += items.map(function (l) {
         var idx = state.list.indexOf(l);
@@ -557,7 +559,7 @@
           }).join("") + '<button class="pmore" data-card="' + c.id + '">All options ›</button></div></div>';
       }).join("");
       if (missing.length) h += '<div class="empty" style="text-align:left;margin-top:12px"><b>Not covered yet:</b> ' + missing.map(esc).join(", ") + '<br><span class="small">ShelfSure covers everyday basics for now. We note what people ask for and add the most wanted next.</span></div>';
-      if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Add these to My list</button>';
+      if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Save these to my list</button>';
       var out = document.getElementById("planOut"); out.innerHTML = h;
       bindTiles(out);
       out.querySelectorAll("[data-zoom]").forEach(function (im) { im.onclick = function () { var z = document.createElement("div"); z.className = "zoom"; z.innerHTML = '<img src="' + img(im.getAttribute("data-zoom")) + '" alt="">'; z.onclick = function () { z.remove(); }; document.body.appendChild(z); }; });
@@ -600,6 +602,7 @@
       '<p class="small" style="margin:4px 0 0">Real stories from newcomers in Finland. Google Translate and AI were right there. It still happened.</p>' +
       '<div class="sec-label">Questions</div>' +
       '<div class="group">' +
+        '<details><summary>Can I buy things in ShelfSure?</summary><p>No. ShelfSure doesn\'t sell anything. My list is just a note to take to the store, and you buy there as usual.</p></details>' +
         '<details><summary>Can I trust the picks?</summary><p>Yes. Every product, Finnish word and price comes from photos we took ourselves in Prisma and K-Citymarket. The AI helper only points you to these cards. It never invents products.</p></details>' +
         '<details><summary>What if the price in my store is different?</summary><p>Prices change with offers and between stores. Each card shows where and when we checked (Nov 2026). Use prices as a rough guide. The package you are looking for stays the same.</p></details>' +
         '<details><summary>Why S Group and K Group?</summary><p>S Group (Prisma, S-market, Alepa) and K Group (K-Market, K-Supermarket, K-Citymarket). Shops in the same family sell the same own brands. Lidl is not covered yet.</p></details>' +
