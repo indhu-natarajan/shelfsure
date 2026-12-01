@@ -512,7 +512,6 @@
           '<div class="status">' +
           '<button class="found ' + (l.status === "found" ? "on" : "") + '" data-st="found" data-i="' + idx + '">✓ Found it</button>' +
           '<button class="notfound ' + (l.status === "notfound" ? "on" : "") + '" data-st="notfound" data-i="' + idx + '">Couldn\'t find</button>' +
-          '<button class="wrong ' + (l.status === "wrong" ? "on" : "") + '" data-st="wrong" data-i="' + idx + '">Bought wrong one</button>' +
           '</div></div><button class="rm" data-rm="' + idx + '" aria-label="Remove">×</button></div>';
       }).join("");
       h += '<h2>Anything confusing?</h2><textarea id="fb" placeholder="Optional. E.g. the price was different, I couldn\'t find it…"></textarea>' +
