@@ -401,7 +401,7 @@
     window.scrollTo(0, 0);
 
     document.getElementById("shareBtn").onclick = function () {
-      var url = location.origin + "/#/card/" + c.id;
+      var url = location.origin + "/?s=share#/card/" + c.id;
       var text = c.name + " in Finnish stores = " + c.fi + ". See which one to pick, found with ShelfSure (for newcomers in Finland):";
       log("share_card", { id: c.id });
       if (navigator.share) navigator.share({ title: "ShelfSure: " + c.name, text: text, url: url }).catch(function () {});
@@ -659,5 +659,7 @@
   window.addEventListener("hashchange", function () { cameFromApp = true; route(); });
   route();
   setTimeout(function () { if (state.onboarded) maybeNudge(60000); }, 900);
-  if (!load("ss_seen_before", false)) { save("ss_seen_before", true); log("first_visit", { ref: document.referrer || "" }); }
+  if (/[?&]me=1/.test(location.search)) { save("ss_internal", true); }
+  if (load("ss_internal", false) && !load("ss_internal_logged", false)) { save("ss_internal_logged", true); log("internal", {}); }
+  if (!load("ss_seen_before", false)) { save("ss_seen_before", true); log("first_visit", { ref: document.referrer || "", qs: location.search || "" }); }
 })();
