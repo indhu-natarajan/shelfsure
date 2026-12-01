@@ -3,27 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ShelfSure — pick the right product in Finnish stores</title>
-<meta name="description" content="Know exactly which one to pick, before you reach the Finnish shelf.">
+<title>ShelfSure: pick the right product in Finnish supermarkets</title>
+<meta name="description" content="Real package photos, the Finnish words on them, and which one to take. For newcomers in Finland.">
 <meta name="theme-color" content="#1f4e46">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ShelfSure">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta property="og:title" content="ShelfSure">
+<meta property="og:description" content="Pick the right product in Finnish supermarkets. Real photos, Finnish words, which one to take.">
+<meta property="og:image" content="/icon-512.png">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <button class="brand" id="homeBtn" aria-label="Home">🛒 <span id="appName">ShelfSure</span></button>
-  <div class="top-right">
+<div class="app" id="app">
+  <header class="top" id="top">
+    <button class="brand" id="homeBtn" aria-label="Home"><img src="/icon.svg" alt=""><span>ShelfSure</span></button>
     <button class="chain-chip" id="chainChip" aria-label="Change store"></button>
-    <button class="list-btn" id="listBtn" aria-label="My list">My list <span id="listCount">0</span></button>
-  </div>
-</header>
-
-<main id="view"></main>
-
-<footer class="foot">
-  Photos taken by hand in Finnish stores. Prices are what we saw on the date shown — they change.
-  · <a href="#/about">About ShelfSure</a> · Feedback: <a href="mailto:schedules.fin@gmail.com?subject=ShelfSure%20feedback">schedules.fin@gmail.com</a>
-</footer>
-
+  </header>
+  <main id="view"></main>
+  <nav class="tabs" id="tabs">
+    <a href="#/" data-tab="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span></a>
+    <a href="#/list" data-tab="list"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg><span>My list</span><b id="listCount"></b></a>
+    <a href="#/info" data-tab="info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Info</span></a>
+  </nav>
+</div>
 <script src="data.js"></script>
 <script src="app.js"></script>
 </body>

@@ -1,4 +1,4 @@
-// ShelfSure product cards — curated from Indhu's own photos.
+// ShelfSure product cards, curated from Indhu's own photos.
 // K = K Group (K-Citymarket, K-Market) prices seen 28 Nov 2026 at K-Citymarket.
 // S = S Group (Prisma, S-market, Alepa) prices seen 29 Nov 2026 at Prisma.
 // role: "pick" = everyday pick, "budget" = cheapest own brand, "option" = other good option.
@@ -16,33 +16,33 @@ window.CARDS = [
     ["kevytmaito", "light / low-fat milk (1.5% fat)"],
     ["rasvaton maito", "fat-free milk"],
     ["laktoositon", "lactose-free"],
-    ["maitojuoma", "'milk drink' — a processed milk product, not plain milk"],
+    ["maitojuoma", "'milk drink', a processed milk product, not plain milk"],
     ["UHT", "long-life (keeps longer unopened)"]
   ],
   tips: [
-    "For boiling (chai, cooking): avoid rasvaton (fat-free) — it can burn at the bottom when heated. Take kevyt or täysmaito.",
+    "For boiling (chai, cooking): avoid rasvaton (fat-free), it can burn at the bottom when heated. Take kevyt or täysmaito.",
     "Kids: many families take täysmaito (red).",
-    "If a carton says MAITOJUOMA, it is not plain milk — look for MAITO without 'juoma'."
+    "If a carton says MAITOJUOMA, it is not plain milk, look for MAITO without 'juoma'."
   ],
   picks: {
     K: [
       { role:"pick", name:"Valio kevytmaito 1 l", price:"1.39 €", photo:"628", note:"Light milk, dark blue carton" },
       { role:"budget", name:"Pirkka kevytmaito 1 l", price:"0.99 €", photo:"020", note:"K Group own brand" },
       { role:"option", name:"Pirkka täysmaito 1 l", price:"1.49 €", photo:"011", note:"Whole milk, red carton" },
-      { role:"option", name:"Pirkka rasvaton maito 1 l", price:"0.95 €", photo:"029", note:"Fat-free — not for boiling" }
+      { role:"option", name:"Pirkka rasvaton maito 1 l", price:"0.95 €", photo:"029", note:"Fat-free, not for boiling" }
     ],
     S: [
       { role:"pick", name:"Valio kevytmaito 1 l", price:"1.35 €", photo:"628", note:"Light milk, dark blue carton" },
       { role:"budget", name:"Kotimaista kevytmaito 1 l", price:"0.95 €", photo:"625", note:"S Group own brand" },
       { role:"option", name:"Kotimaista täysmaito 1 l", price:"1.39 €", photo:"635", note:"Whole milk, red carton" },
-      { role:"option", name:"Valio rasvaton maito 1 l", price:"1.25 €", photo:"578", note:"Fat-free — not for boiling" }
+      { role:"option", name:"Valio rasvaton maito 1 l", price:"1.25 €", photo:"578", note:"Fat-free, not for boiling" }
     ]
   },
   lookalikes: [
     { name:"Valio Arki kevytmaitojuoma", why:"Says MAITOJUOMA (milk drink), sits right next to milk", photo:"024" },
-    { name:"Valio Keittiön Kiehu maitojuoma", why:"A milk drink sold for cooking — not plain milk", photo:"017" },
+    { name:"Valio Keittiön Kiehu maitojuoma", why:"A milk drink sold for cooking, not plain milk", photo:"017" },
     { name:"Pirkka maitojuoma 3% laktoositon", why:"Red like whole milk, but it's a milk drink", photo:"019" },
-    { name:"Xtra kevytmaito UHT", why:"Long-life version — same milk, different shelf life", photo:"584" },
+    { name:"Xtra kevytmaito UHT", why:"Long-life version, same milk, different shelf life", photo:"584" },
     { name:"Soy drink", why:"Plant 'juoma' cartons stand in the same fridge", photo:"579" }
   ]
 },
@@ -59,7 +59,7 @@ window.CARDS = [
     ["laktoositon", "lactose-free"]
   ],
   tips: [
-    "Many flavoured yogurts have the same tub design — check for MAUSTAMATON or a plain white picture.",
+    "Many flavoured yogurts have the same tub design, check for MAUSTAMATON or a plain white picture.",
     "The 1 kg tubs are the best value for everyday use."
   ],
   picks: {
@@ -72,20 +72,20 @@ window.CARDS = [
       { role:"pick", name:"Coop turkkilaistyyppinen jogurtti 10% 1 kg", price:"2.69 €", photo:"675" },
       { role:"budget", name:"Coop kreikkalaistyyppinen jogurtti 10% 1 kg", price:"3.09 €", photo:"679" },
       { role:"option", name:"Valio Arki turkkilainen jogurtti 6% 400 g", price:"1.89 €", photo:"662" },
-      { role:"option", name:"Coop kreikkalainen jogurtti 0% 150 g", price:"—", photo:"551", note:"Fat-free, small pot" }
+      { role:"option", name:"Coop kreikkalainen jogurtti 0% 150 g", price:"", photo:"551", note:"Fat-free, small pot" }
     ]
   },
   lookalikes: [
-    { name:"Viili", why:"A Finnish fermented milk with a stringy texture — not yogurt", photo:"650" },
+    { name:"Viili", why:"A Finnish fermented milk with a stringy texture, not yogurt", photo:"650" },
     { name:"Kotimaista viili 1%", why:"Same round pots as yogurt", photo:"645" },
-    { name:"Flavoured Greek yogurt", why:"Looks the same — has fruit inside", photo:"655" },
-    { name:"Maitorahka (quark)", why:"Thicker, high protein — see the Rahka card", photo:"537" }
+    { name:"Flavoured Greek yogurt", why:"Looks the same, has fruit inside", photo:"655" },
+    { name:"Maitorahka (quark)", why:"Thicker, high protein, see the Rahka card", photo:"537" }
   ]
 },
 {
   id: "rahka", name: "Quark / rahka (high protein)", fi: "Rahka", category: "Dairy", hero: "537",
   aliases: ["quark","rahka","maitorahka","kvarg","protein","high protein","overnight oats","skyr","hung curd","protein yogurt"],
-  summary: "Rahka (quark) and kvarg are thick, low-fat and high-protein — great for overnight oats. Plain = MAUSTAMATON.",
+  summary: "Rahka (quark) and kvarg are thick, low-fat and high-protein, great for overnight oats. Plain = MAUSTAMATON.",
   words: [
     ["maitorahka / rahka", "quark (thick, high protein)"],
     ["kvarg", "the same idea (Swedish word)"],
@@ -107,19 +107,19 @@ window.CARDS = [
     S: [
       { role:"pick", name:"Kotimaista rasvaton maitorahka 500 g", price:"1.49 €", photo:"537" },
       { role:"budget", name:"Valio Arki pehmeä rahka 200 g", price:"0.69 €", photo:"553" },
-      { role:"option", name:"Xtra kvarg naturell maustamaton", price:"—", photo:"533" },
-      { role:"option", name:"Ehrmann Kvarg natural 0.1%", price:"—", photo:"544" }
+      { role:"option", name:"Xtra kvarg naturell maustamaton", price:"", photo:"533" },
+      { role:"option", name:"Ehrmann Kvarg natural 0.1%", price:"", photo:"544" }
     ]
   },
   lookalikes: [
-    { name:"Flavoured rahka", why:"Same pots with fruit/vanilla — check for maustamaton", photo:"540" },
-    { name:"Yoghurt-kvarg", why:"A mix of yogurt and quark — softer, different product", photo:"549" }
+    { name:"Flavoured rahka", why:"Same pots with fruit/vanilla, check for maustamaton", photo:"540" },
+    { name:"Yoghurt-kvarg", why:"A mix of yogurt and quark, softer, different product", photo:"549" }
   ]
 },
 {
   id: "cookingcream", name: "Cooking cream", fi: "Ruokakerma", category: "Dairy", hero: "063",
   aliases: ["cooking cream","cream","ruokakerma","kerma","cream for curry","curry cream","cream for cooking","fresh cream","malai","cream for pasta"],
-  summary: "For curries and sauces: RUOKAKERMA (10% or 15%). Watch out — many look the same but are flavoured.",
+  summary: "For curries and sauces: RUOKAKERMA (10% or 15%). Watch out, many look the same but are flavoured.",
   words: [
     ["ruokakerma", "cooking cream"],
     ["10% / 15%", "fat content"],
@@ -130,25 +130,25 @@ window.CARDS = [
   ],
   tips: [
     "Plain cooking cream has no picture of herbs/cheese/pepper and no flavour word.",
-    "Kuohukerma / vispikerma is WHIPPING cream — see the Whipping cream card."
+    "Kuohukerma / vispikerma is WHIPPING cream, see the Whipping cream card."
   ],
   picks: {
     K: [
-      { role:"pick", name:"Valio Keittiön ruokakerma, lactose-free", price:"—", photo:"064" },
+      { role:"pick", name:"Valio Keittiön ruokakerma, lactose-free", price:"", photo:"064" },
       { role:"budget", name:"Pirkka ruokakerma 15% 2 dl", price:"0.59 €", photo:"063" },
       { role:"option", name:"Pirkka ruokakerma 10% 2 dl", price:"3 for 2.00 € (offer)", photo:"061" },
       { role:"option", name:"Valio Arki ruokakerma 10% HYLA 2 dl", price:"2 for 1.00 € (offer)", photo:"066" }
     ],
     S: [
-      { role:"pick", name:"Kotimaista ruokakerma 15%, lactose-free", price:"—", photo:"602" },
-      { role:"option", name:"Valio Keittiön ruokakerma, lactose-free", price:"—", photo:"064" }
+      { role:"pick", name:"Kotimaista ruokakerma 15%, lactose-free", price:"", photo:"602" },
+      { role:"option", name:"Valio Keittiön ruokakerma, lactose-free", price:"", photo:"064" }
     ]
   },
   lookalikes: [
     { name:"Pippurikerma (pepper cream)", why:"Same size carton, flavoured with pepper", photo:"608" },
     { name:"Sipulikerma (onion cream)", why:"Flavoured", photo:"610" },
     { name:"Juustokerma (cheese cream)", why:"Flavoured", photo:"606" },
-    { name:"Valio Keittiön flavoured ruokakerma", why:"Same design as plain — check the picture", photo:"069" },
+    { name:"Valio Keittiön flavoured ruokakerma", why:"Same design as plain, check the picture", photo:"069" },
     { name:"Flora / Mildä", why:"Plant-based 'cream' (vegetable fat), next to real cream", photo:"611" }
   ]
 },
@@ -162,7 +162,7 @@ window.CARDS = [
     ["laktoositon", "lactose-free"],
     ["luomu", "organic"]
   ],
-  tips: [ "Ruokakerma (cooking cream) will not whip — check the word on the front." ],
+  tips: [ "Ruokakerma (cooking cream) will not whip, check the word on the front." ],
   picks: {
     K: [
       { role:"pick", name:"Arla kuohukerma 5 dl, lactose-free", price:"3.85 €", photo:"044" },
@@ -171,11 +171,11 @@ window.CARDS = [
     ],
     S: [
       { role:"pick", name:"Kotimaista kuohukerma 2 dl", price:"1.25 €", photo:"600" },
-      { role:"option", name:"Luomu kuohukerma (organic)", price:"—", photo:"599" }
+      { role:"option", name:"Luomu kuohukerma (organic)", price:"", photo:"599" }
     ]
   },
   lookalikes: [
-    { name:"Ruokakerma (cooking cream)", why:"Lower fat — doesn't whip", photo:"063" }
+    { name:"Ruokakerma (cooking cream)", why:"Lower fat, doesn't whip", photo:"063" }
   ]
 },
 {
@@ -188,7 +188,7 @@ window.CARDS = [
     ["smetana", "rich sour cream (~20% or more)"],
     ["crème fraîche / ranskankerma", "crème fraîche"]
   ],
-  tips: [ "These sit between yogurt and cream — they are sour, not sweet." ],
+  tips: [ "These sit between yogurt and cream, they are sour, not sweet." ],
   picks: {
     K: [
       { role:"pick", name:"Valio Keittiön kermaviili 200 g", price:"0.99 €", photo:"075" },
@@ -199,11 +199,11 @@ window.CARDS = [
       { role:"pick", name:"Valio Keittiön kermaviili", price:"0.85 €", photo:"569" },
       { role:"budget", name:"Kotimaista kermaviili 12% 200 g", price:"0.53 €", photo:"564" },
       { role:"option", name:"Xtra smetana 20% 300 g", price:"1.49 €", photo:"561" },
-      { role:"option", name:"Kotimaista crème fraîche", price:"—", photo:"556" }
+      { role:"option", name:"Kotimaista crème fraîche", price:"", photo:"556" }
     ]
   },
   lookalikes: [
-    { name:"Plant-based fraîche", why:"Same shape tub — vegan, not dairy", photo:"558" }
+    { name:"Plant-based fraîche", why:"Same shape tub, vegan, not dairy", photo:"558" }
   ]
 },
 {
@@ -211,12 +211,12 @@ window.CARDS = [
   aliases: ["cottage cheese","raejuusto","rae","keso","paneer alternative"],
   summary: "Cottage cheese = RAEJUUSTO (or 'rae'). Arla's brand is KESO.",
   words: [ ["raejuusto / rae", "cottage cheese"], ["rasvaton", "fat-free"], ["maustamaton", "plain"] ],
-  tips: [ "It is not paneer — paneer is sold separately in bigger stores (look for 'paneer')." ],
+  tips: [ "It is not paneer, paneer is sold separately in bigger stores (look for 'paneer')." ],
   picks: {
     K: [
       { role:"pick", name:"Valio Arki rae 500 g, lactose-free", price:"2.95 €", photo:"080" },
       { role:"budget", name:"K-Menu raejuusto 400 g, fat-free", price:"1.95 €" },
-      { role:"option", name:"Arla Keso cottage cheese, maustamaton", price:"—", photo:"087" }
+      { role:"option", name:"Arla Keso cottage cheese, maustamaton", price:"", photo:"087" }
     ],
     S: [
       { role:"pick", name:"Valio raejuusto", price:"not checked", photo:"083" },
@@ -228,7 +228,7 @@ window.CARDS = [
 {
   id: "butter", name: "Butter", fi: "Voi", category: "Dairy", hero: "529",
   aliases: ["butter","voi","salted butter","unsalted butter","ghee","butter for cooking","margarine","spread"],
-  summary: "Real butter says VOI. Tubs like Oivariini, Levi, Becel, Flora are blends or margarine — they sit right next to butter.",
+  summary: "Real butter says VOI. Tubs like Oivariini, Levi, Becel, Flora are blends or margarine, they sit right next to butter.",
   words: [
     ["voi", "butter"],
     ["normaalisuolainen", "normally salted"],
@@ -237,13 +237,13 @@ window.CARDS = [
     ["margariini / levite", "margarine / spread (not butter)"],
     ["voirasia", "butter in a tub"]
   ],
-  tips: [ "Oivariini = butter mixed with vegetable oil. Fine to use — but it is not pure butter." ],
+  tips: [ "Oivariini = butter mixed with vegetable oil. Fine to use, but it is not pure butter." ],
   picks: {
     K: [
-      { role:"pick", name:"Valio voi 500 g", price:"—", photo:"285" },
+      { role:"pick", name:"Valio voi 500 g", price:"", photo:"285" },
       { role:"budget", name:"Pirkka suomalainen voi 500 g", price:"4.25 €", photo:"288" },
-      { role:"option", name:"Valio voi 200 g", price:"—", photo:"289" },
-      { role:"option", name:"Valio Eila voi (lactose-free)", price:"—", photo:"286" }
+      { role:"option", name:"Valio voi 200 g", price:"", photo:"289" },
+      { role:"option", name:"Valio Eila voi (lactose-free)", price:"", photo:"286" }
     ],
     S: [
       { role:"pick", name:"Valio voi normaalisuolainen 200 g", price:"2.59 €", photo:"529" },
@@ -256,7 +256,7 @@ window.CARDS = [
     { name:"Oivariini", why:"Butter + oil blend in a tub", photo:"266" },
     { name:"Levi kevyt 40%", why:"Light spread, red tub", photo:"509" },
     { name:"Pirkka margariini 60%", why:"Margarine", photo:"256" },
-    { name:"K-Menu margariini", why:"Margarine — cheapest tub on the shelf", photo:"257" },
+    { name:"K-Menu margariini", why:"Margarine, cheapest tub on the shelf", photo:"257" },
     { name:"Coop kevyt margariini", why:"Margarine", photo:"521" },
     { name:"Flora", why:"Plant-based spread", photo:"525" }
   ]
@@ -310,16 +310,16 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Ruishiutale (rye flakes)", why:"Same box style — rye, not oats", photo:"232" },
+    { name:"Ruishiutale (rye flakes)", why:"Same box style, rye, not oats", photo:"232" },
     { name:"Kaura-riisihiutale", why:"Oat + rice mix", photo:"233" },
     { name:"Kaurahiutaleita ja kauraleseitä", why:"Oats mixed with oat bran", photo:"229" },
-    { name:"Pika kaurahiutale", why:"Quick oats — softer, cooks fast", photo:"503" }
+    { name:"Pika kaurahiutale", why:"Quick oats, softer, cooks fast", photo:"503" }
   ]
 },
 {
   id: "flour", name: "Wheat flour", fi: "Vehnäjauho", category: "Baking", hero: "469",
   aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","maida","atta","whole wheat flour","bread flour","baking"],
-  summary: "Wheat flour = VEHNÄJAUHO. Different types are for different baking — and potato starch looks similar.",
+  summary: "Wheat flour = VEHNÄJAUHO. Different types are for different baking, and potato starch looks similar.",
   words: [
     ["vehnäjauho", "wheat flour"],
     ["puolikarkea", "semi-coarse (everyday)"],
@@ -329,8 +329,8 @@ window.CARDS = [
     ["perunajauho", "POTATO STARCH (not flour)"]
   ],
   tips: [
-    "Atta for chapatis is not covered yet — ask a friend who cooks chapatis often.",
-    "Sämpyläjauho is a mix with other grains — not plain flour."
+    "Atta for chapatis is not covered yet, ask a friend who cooks chapatis often.",
+    "Sämpyläjauho is a mix with other grains, not plain flour."
   ],
   picks: {
     K: [
@@ -369,13 +369,13 @@ window.CARDS = [
       { role:"option", name:"Fazer Puikula täysjyväruis", price:"1.99 €" }
     ],
     S: [
-      { role:"pick", name:"Kotimaista Kaura (oat) bread", price:"—", photo:"690" },
+      { role:"pick", name:"Kotimaista Kaura (oat) bread", price:"", photo:"690" },
       { role:"budget", name:"Xtra vehnäpaahto 500 g (wheat toast)", price:"0.98 €" },
       { role:"option", name:"Fazer Paahto vehnä & puffattu kaura", price:"1.99 €", photo:"689" }
     ]
   },
   lookalikes: [
-    { name:"Hamburger buns", why:"Same bread shelf — buns, not sliced bread", photo:"698" }
+    { name:"Hamburger buns", why:"Same bread shelf, buns, not sliced bread", photo:"698" }
   ]
 },
 {
@@ -406,14 +406,14 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Coconut oil 'neutral taste'", why:"Same jar as virgin coconut oil — no coconut flavour", photo:"442" },
+    { name:"Coconut oil 'neutral taste'", why:"Same jar as virgin coconut oil, no coconut flavour", photo:"442" },
     { name:"Coop extra virgin olive oil", why:"Olive oil sits in the same aisle", photo:"466" }
   ]
 },
 {
-  id: "laundry", name: "Laundry detergent", fi: "Pyykinpesuneste", category: "Cleaning", hero: "800",
+  id: "laundry", name: "Laundry detergent", fi: "Pyykinpesuneste / -jauhe", category: "Cleaning", hero: "800", cover: ["762","783","724"],
   aliases: ["laundry","detergent","laundry detergent","washing liquid","washing powder","pyykinpesuneste","pyykinpesuaine","color detergent","white clothes","black clothes","dark clothes","wool"],
-  summary: "Pick by clothes colour: KIRJO / COLOR = coloured, VALKO / WHITE = whites, TUMMA / BLACK = darks. HUUHTELUAINE is fabric softener — not detergent!",
+  summary: "Most people just need a COLOUR detergent (KIRJO / COLOR) for everyday mixed loads. Take WHITE / VALKO only for pure whites, BLACK / TUMMA for darks. Comes as liquid (neste) or powder (jauhe). HUUHTELUAINE is fabric softener, not detergent!",
   words: [
     ["pyykinpesuneste / -aine", "laundry liquid / detergent"],
     ["pyykinpesujauhe", "washing powder"],
@@ -425,28 +425,28 @@ window.CARDS = [
     ["huuhteluaine", "FABRIC SOFTENER (not detergent)"]
   ],
   tips: [
-    "Wash dark and light clothes separately — new clothes can bleed colour.",
+    "Wash dark and light clothes separately, new clothes can bleed colour.",
     "A colour-catcher sheet helps with mixed loads (see Colour catcher)."
   ],
   picks: {
     K: [
-      { role:"pick", name:"LV Color pyykinpesuneste 750 ml", price:"4.59 €", photo:"762" },
-      { role:"budget", name:"Pirkka kirjo pyykinpesuaine 900 ml", price:"2.55 €", photo:"800" },
-      { role:"option", name:"Pirkka tumma (darks) 900 ml", price:"2.55 €", photo:"724" },
-      { role:"option", name:"LV White 750 ml", price:"4.95 €", photo:"783" },
-      { role:"option", name:"Pirkka villa & silkki 750 ml", price:"3.19 €", photo:"814" }
+      { role:"pick", group:"Coloured clothes (most loads)", name:"LV Color pyykinpesuneste 750 ml", price:"4.59 €", photo:"762" },
+      { role:"budget", group:"Coloured clothes (most loads)", name:"Pirkka kirjo pyykinpesuaine 900 ml", price:"2.55 €", photo:"800" },
+      { role:"option", group:"White clothes only", name:"LV White 750 ml", price:"4.95 €", photo:"783" },
+      { role:"option", group:"Dark clothes", name:"Pirkka tumma (darks) 900 ml", price:"2.55 €", photo:"724" },
+      { role:"option", group:"Wool & silk", name:"Pirkka villa & silkki 750 ml", price:"3.19 €", photo:"814" }
     ],
     S: [
-      { role:"pick", name:"Coop White pyykinpesuneste 1 l (whites)", price:"2.69 €", photo:"332" },
-      { role:"budget", name:"Xtra pyykinpesuneste color sensitive 2 l", price:"3.05 €" },
-      { role:"option", name:"Coop Black 1 l (darks)", price:"2.69 €", photo:"339" },
-      { role:"option", name:"Serto Sooda washing powder (kirjo)", price:"5.25 €", photo:"348" }
+      { role:"pick", group:"Coloured clothes (most loads)", name:"Serto Sooda washing powder (kirjo)", price:"5.25 €", photo:"348" },
+      { role:"budget", group:"Coloured clothes (most loads)", name:"Xtra pyykinpesuneste color sensitive 2 l", price:"3.05 €" },
+      { role:"option", group:"White clothes only", name:"Coop White pyykinpesuneste 1 l", price:"2.69 €", photo:"332" },
+      { role:"option", group:"Dark clothes", name:"Coop Black pyykinpesuneste 1 l", price:"2.69 €", photo:"339" }
     ]
   },
   lookalikes: [
-    { name:"Huuhteluaine (fabric softener)", why:"Same bottles, same aisle — softens, doesn't clean", photo:"432" },
+    { name:"Huuhteluaine (fabric softener)", why:"Same bottles, same aisle, softens, doesn't clean", photo:"432" },
     { name:"Serto huuhteluaine", why:"Fabric softener", photo:"438" },
-    { name:"Pyykkietikka", why:"Laundry vinegar — not detergent", photo:"755" },
+    { name:"Pyykkietikka", why:"Laundry vinegar, not detergent", photo:"755" },
     { name:"Pirkka sportti", why:"Detergent for sportswear only", photo:"759" }
   ]
 },
@@ -471,7 +471,7 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Dr. Beckmann valkaisuliina", why:"Same brand, same box style — WHITENING sheets", photo:"429" }
+    { name:"Dr. Beckmann valkaisuliina", why:"Same brand, same box style, WHITENING sheets", photo:"429" }
   ]
 },
 {
@@ -487,22 +487,22 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Vanish Oxi Action spray", price:"6.99 €", photo:"409" },
-      { role:"option", name:"LV 2in1 tahranpoisto", price:"—", photo:"711" }
+      { role:"option", name:"LV 2in1 tahranpoisto", price:"", photo:"711" }
     ],
     S: [
       { role:"pick", name:"Vanish Oxi Action spray", price:"5.49 €", photo:"409" },
-      { role:"budget", name:"Coop stain remover spray 750 ml", price:"—", photo:"411" },
+      { role:"budget", name:"Coop stain remover spray 750 ml", price:"", photo:"411" },
       { role:"option", name:"Dr. Beckmann sappisaippua", price:"2.99 €", photo:"805" }
     ]
   },
   lookalikes: [
-    { name:"Coop stain remover powder", why:"Powder added to the wash — not a spray", photo:"415" }
+    { name:"Coop stain remover powder", why:"Powder added to the wash, not a spray", photo:"415" }
   ]
 },
 {
   id: "dishliquid", name: "Dishwashing liquid (hand)", fi: "Astianpesuaine", category: "Cleaning", hero: "357",
   aliases: ["dish soap","dishwashing liquid","washing up liquid","dish liquid","hand dish wash","astianpesuaine","vim"],
-  summary: "For washing dishes BY HAND: ASTIANPESUAINE. The clear bottles next to it may be rinse aid for machines — a different product.",
+  summary: "For washing dishes BY HAND: ASTIANPESUAINE. The clear bottles next to it may be rinse aid for machines, a different product.",
   words: [
     ["astianpesuaine", "dishwashing liquid (hand)"],
     ["tiiviste", "concentrate"],
@@ -514,7 +514,7 @@ window.CARDS = [
     K: [
       { role:"pick", name:"Pirkka astianpesuaine 500 ml, fragrance-free", price:"1.79 €", photo:"717" },
       { role:"option", name:"Pirkka astianpesuaine sitruuna 500 ml", price:"1.79 €", photo:"790" },
-      { role:"option", name:"Fairy", price:"—", photo:"367" }
+      { role:"option", name:"Fairy", price:"", photo:"367" }
     ],
     S: [
       { role:"pick", name:"Coop astianpesuaine sensitive 0.5 l", price:"1.79 €", photo:"357" },
@@ -523,7 +523,7 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf — only for dishwasher machines (see Rinse aid)", photo:"372" }
+    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf, only for dishwasher machines (see Rinse aid)", photo:"372" }
   ]
 },
 {
@@ -536,7 +536,7 @@ window.CARDS = [
     ["all in one", "includes rinse-aid and salt functions"],
     ["kpl", "pieces"]
   ],
-  tips: [ "Never put hand dishwashing liquid (astianpesuaine) in the dishwasher — it foams." ],
+  tips: [ "Never put hand dishwashing liquid (astianpesuaine) in the dishwasher, it foams." ],
   picks: {
     K: [
       { role:"pick", name:"Pirkka all-in-one konetiskikapseli 40 kpl", price:"7.99 €", photo:"787" },
@@ -548,8 +548,8 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Hand dishwashing liquid", why:"Same aisle — NOT for machines", photo:"357" },
-    { name:"Rinse aid (huuhtelukirkaste)", why:"A separate liquid for the machine's rinse-aid slot — see the Rinse aid card", photo:"372" }
+    { name:"Hand dishwashing liquid", why:"Same aisle, NOT for machines", photo:"357" },
+    { name:"Rinse aid (huuhtelukirkaste)", why:"A separate liquid for the machine's rinse-aid slot, see the Rinse aid card", photo:"372" }
   ]
 },
 {
@@ -570,8 +570,8 @@ window.CARDS = [
     S: [ { role:"pick", name:"Coop huuhtelukirkaste 0.5 l", price:"2.15 €", photo:"372" } ]
   },
   lookalikes: [
-    { name:"Hand dishwashing liquid (astianpesuaine)", why:"Similar clear bottle on the same shelf — for washing by hand", photo:"357" },
-    { name:"Dishwasher capsules", why:"The detergent for the machine — goes in the other slot", photo:"787" }
+    { name:"Hand dishwashing liquid (astianpesuaine)", why:"Similar clear bottle on the same shelf, for washing by hand", photo:"357" },
+    { name:"Dishwasher capsules", why:"The detergent for the machine, goes in the other slot", photo:"787" }
   ]
 },
 {
@@ -585,11 +585,11 @@ window.CARDS = [
     ["nestemäinen", "liquid"]
   ],
   tips: [
-    "Some drain cleaners are made for bathroom basins (hair), others for kitchen sinks (grease) — read for keittiö or kylpyhuone.",
+    "Some drain cleaners are made for bathroom basins (hair), others for kitchen sinks (grease), read for keittiö or kylpyhuone.",
     "Never mix two drain cleaners. Use gloves."
   ],
   picks: {
-    K: [ { role:"pick", name:"Mr Muscle Kodin putkimies 1 l", price:"—", photo:"383" } ],
+    K: [ { role:"pick", name:"Mr Muscle Kodin putkimies 1 l", price:"", photo:"383" } ],
     S: [
       { role:"pick", name:"Mr Muscle Kodin putkimies 1 l", price:"3.49 €", photo:"383" },
       { role:"budget", name:"Coop putkenavaaja 1 l", price:"1.79 €", photo:"381" },
@@ -597,7 +597,7 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Mr Muscle (other variant)", why:"Same brand, different use — check keittiö / kylpyhuone", photo:"385" }
+    { name:"Mr Muscle (other variant)", why:"Same brand, different use, check keittiö / kylpyhuone", photo:"385" }
   ]
 }
 ];
