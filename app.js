@@ -84,6 +84,38 @@
   }
 
   // ---------- views ----------
+  var CONTACT = "schedules.fin@gmail.com";
+  function viewLanding() {
+    $view.innerHTML =
+      '<div class="hero">' +
+      '<p class="eyebrow">For newcomers in Finland</p>' +
+      '<h1>Know exactly which one to pick — before you reach the Finnish shelf.</h1>' +
+      '<p class="lead">Real photos of the packages in Prisma and K-Citymarket, the Finnish words printed on them, and which one to take.</p>' +
+      '<button class="btn big" id="openApp">Open the app →</button>' +
+      '<p class="seen">Free · no sign-up · works on your phone</p>' +
+      '</div>' +
+      '<h2>Why this exists</h2>' +
+      '<p>Labels are in Finnish and every shelf has many similar-looking versions. In our interviews, <b>6 out of 6</b> newcomers had bought the wrong one — fat-free milk that burns when boiled, potato starch instead of corn starch, the wrong drain cleaner. Translators give words, not the right package.</p>' +
+      '<h2>How it works</h2>' +
+      '<div class="steps">' +
+      '<div class="step"><b>1</b><div><strong>Pick your store</strong><br>S Group (Prisma, S-market, Alepa) or K Group (K-Citymarket, K-Market).</div></div>' +
+      '<div class="step"><b>2</b><div><strong>Type what you need</strong><br>In English — “cooking cream”, “milk for chai”.</div></div>' +
+      '<div class="step"><b>3</b><div><strong>See the real package</strong><br>Finnish words to look for, an everyday and a budget pick, and what not to confuse it with.</div></div>' +
+      '<div class="step"><b>4</b><div><strong>Shop with your list</strong><br>Match the photos in the store and tap “Found it”.</div></div>' +
+      '</div>' +
+      '<h2>Questions</h2>' +
+      '<details><summary>Is the AI making things up?</summary><p>No. The AI only helps match what you type to our product cards. Every product, word and price on a card comes from a photo we took in the store.</p></details>' +
+      '<details><summary>Are prices up to date?</summary><p>Each price shows the store and date we saw it. Prices change, so treat them as a guide.</p></details>' +
+      '<details><summary>Do you collect my data?</summary><p>No account, no name, no phone number. We only count anonymous taps (like “Found it”) to improve the cards.</p></details>' +
+      '<details><summary>Which products are covered?</summary><p>Everyday basics: milk, yogurt, quark, creams, butter, eggs, oats, flour, bread, oil, laundry and dishwashing products. More coming.</p></details>' +
+      '<p class="seen" style="margin-top:24px">Made by a newcomer, for newcomers. Feedback: <a href="mailto:' + CONTACT + '?subject=ShelfSure%20feedback">' + CONTACT + '</a></p>';
+    document.getElementById("openApp").onclick = function () {
+      save("ss_seen_landing", true); log("open_app_from_landing", {});
+      go(state.chain ? "#/" : "#/store");
+    };
+    log("view_landing", {});
+  }
+
   function viewStore() {
     $view.innerHTML =
       '<h1>Where do you shop?</h1>' +
@@ -96,7 +128,8 @@
       b.onclick = function () {
         state.chain = b.getAttribute("data-c"); save("ss_chain", state.chain); updateTop();
         log("choose_chain", { chain: state.chain });
-        go("#/");
+        var next = pendingRoute; pendingRoute = null;
+        go(next || "#/");
       };
     });
   }
@@ -169,14 +202,24 @@
         '</div></div>';
     }).join("");
     h += '<p class="seen">Prices seen at ' + esc(SEEN[chain] || "") + '. Brands like Valio, Arla, Elovena, LV are sold in both chains.</p>';
-    if (c.lookalikes && c.lookalikes.length) {
-      h += '<h2>⚠️ Don\'t confuse with</h2>' + c.lookalikes.map(function (l) {
+    var OTHER = chain === "S" ? /\b(pirkka|k-menu)\b/i : /\b(coop|xtra|kotimaista)\b/i;
+    var looks = (c.lookalikes || []).filter(function (l) { return !OTHER.test(l.name); });
+    if (looks.length) {
+      h += '<h2>⚠️ Don\'t confuse with</h2>' + looks.map(function (l) {
         return '<div class="look">' + (l.photo ? '<img src="' + img(l.photo) + '" alt="' + esc(l.name) + '" data-zoom="' + l.photo + '">' : '') +
           '<div><div class="name">' + esc(l.name) + '</div><div class="why">' + esc(l.why) + '</div></div></div>';
       }).join("");
     }
     if (c.tips && c.tips.length) h += '<h2>Good to know</h2><ul class="tips">' + c.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
+    h += '<div class="share"><p><b>Know someone who just moved to Finland?</b></p><button class="btn" id="shareBtn">Share this card</button></div>';
     $view.innerHTML = h;
+    document.getElementById("shareBtn").onclick = function () {
+      var url = location.origin + "/#/card/" + c.id;
+      var text = c.name + " in Finnish stores = " + c.fi + ". See which one to pick — found with ShelfSure, for newcomers in Finland:";
+      log("share_card", { id: c.id });
+      if (navigator.share) { navigator.share({ title: "ShelfSure — " + c.name, text: text, url: url }).catch(function () {}); }
+      else { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + url), "_blank"); }
+    };
     window.scrollTo(0, 0);
     $view.querySelectorAll("[data-add]").forEach(function (b) {
       b.onclick = function () {
@@ -218,7 +261,7 @@
           '<button class="wrong ' + (l.status === "wrong" ? "on" : "") + '" data-st="wrong" data-i="' + idx + '">Bought wrong one</button>' +
           '</div></div><button class="rm" data-rm="' + idx + '" aria-label="Remove">×</button></div>';
       }).join("");
-      h += '<h2>Anything confusing?</h2><textarea id="fb" placeholder="Optional — e.g. the price was different, I couldn\'t find it…"></textarea>' +
+      h += '<h2>Anything confusing?</h2><p class="seen">Your feedback goes straight to the maker. Or email <a href="mailto:' + CONTACT + '?subject=ShelfSure%20feedback">' + CONTACT + '</a></p><textarea id="fb" placeholder="Optional — e.g. the price was different, I couldn\'t find it…"></textarea>' +
         '<p><button class="btn" id="sendFb">Send feedback</button> <button class="btn ghost" id="clear">Clear list</button></p>';
     }
     $view.innerHTML = h;
@@ -243,10 +286,15 @@
   }
 
   // ---------- router ----------
+  var pendingRoute = null;
   function route() {
     updateTop();
     var h = location.hash || "#/";
-    if (!state.chain && h.indexOf("#/store") !== 0) { return viewStore(); }
+    if (h.indexOf("#/about") === 0) return viewLanding();
+    if (!state.chain && h.indexOf("#/store") !== 0) {
+      if (h.indexOf("#/card/") === 0 || h.indexOf("#/search/") === 0) { pendingRoute = h; return viewStore(); }
+      return viewLanding();
+    }
     var m;
     if (h.indexOf("#/store") === 0) return viewStore();
     if ((m = h.match(/^#\/card\/([\w-]+)/))) return viewCard(m[1]);
