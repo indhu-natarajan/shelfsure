@@ -447,7 +447,7 @@ window.CARDS = [
     ],
     S: [
       { role:"pick", name:"Coop Color pyykinpesuneste 1 l", price:"2.69 €", photo:"325" },
-      { role:"budget", name:"Xtra Sensitive Color pyykinpesuneste 2 l", price:"3.05 €", photo:"318" }
+      { role:"budget", name:"Xtra Color pyykinpesuneste", price:"", photo:"320" }
     ]
   },
   lookalikes: [
@@ -456,7 +456,7 @@ window.CARDS = [
   ]
 },
 {
-  id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["338","786","348"],
+  id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["346","786","348"],
   aliases: ["laundry","laundry powder","washing powder","detergent powder","powder detergent","powder","pyykinpesujauhe","sooda","omo powder","serto sooda"],
   summary: "Same rule as liquids: KIRJO / COLOR for everyday coloured loads, VALKO / WHITE for whites only. HAJUSTEETON = no perfume, good for sensitive skin. Powder comes in a cardboard box.",
   words: [
@@ -476,12 +476,13 @@ window.CARDS = [
       { role:"option", name:"Luvil Classic Regular", price:"", photo:"770" }
     ],
     S: [
-      { role:"pick", name:"Coop Color washing powder", price:"", photo:"338" },
+      { role:"pick", name:"Coop Color Sensitive pyykinpesujauhe 1 kg", price:"3.99 €", photo:"346" },
       { role:"option", name:"Serto Sooda Kirjo", price:"5.25 €", photo:"348" },
       { role:"option", name:"Serto Sooda hajusteeton (fragrance-free)", price:"5.25 €", photo:"351" }
     ]
   },
   lookalikes: [
+    { name:"Coop Color laundry capsules", why:"Same Coop COLOR design, but capsules (pyykinpesukapseli), not powder", photo:"338" },
     { name:"Stain remover powder", why:"Powder added to the wash, but it is not detergent", photo:"415" }
   ]
 },
