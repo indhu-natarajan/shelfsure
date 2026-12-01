@@ -181,7 +181,7 @@
       '<button class="ob-skip" id="obSkip">Skip</button>' +
       '<div class="ob-track" id="obTrack">' +
         '<section class="ob-slide">' +
-          '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
+          '<div class="ob-logo"><img src="/icon.svg?v=2" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
           '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the<span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
