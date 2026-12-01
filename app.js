@@ -143,7 +143,7 @@
           '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
           '<h1>Shop like you\'ve lived here <em>for years.</em></h1>' +
-          '<p>Remember the friend who walked you through Prisma on day one? ShelfSure is that friend: the real package, the Finnish words on it, and which one to take.</p>' +
+          '<p>Like having a friend who has lived here for years, right beside you at the shelf: the real package, the Finnish words on it, and which one to take.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">So many <em>lookalikes.</em></h1>' +
