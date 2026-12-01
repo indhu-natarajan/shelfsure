@@ -58,6 +58,30 @@
     setTimeout(function () { t.remove(); }, 2000);
   }
   function go(hash) { location.hash = hash; }
+  var HOUSE = { S: /\b(coop|xtra|kotimaista|rainbow)\b/i, K: /\b(pirkka|k-menu)\b/i };
+  function splitPicks(c) {
+    var out = { S: [], K: [], other: [] }, seen = {};
+    ["S", "K"].forEach(function (ch) {
+      (c.picks[ch] || []).forEach(function (p, i) {
+        if (HOUSE[ch].test(p.name)) { out[ch].push({ p: p, ch: ch, i: i }); return; }
+        var key = (p.photo || p.name.toLowerCase());
+        if (seen[key]) { seen[key].prices[ch] = p.price; seen[key].chains.push(ch); return; }
+        var o = { p: p, ch: ch, i: i, prices: {}, chains: [ch] }; o.prices[ch] = p.price; seen[key] = o; out.other.push(o);
+      });
+    });
+    ["S", "K"].forEach(function (ch) {   // make sure each house section starts with a labelled pick
+      var a = out[ch]; if (a.length && !a.some(function (x) { return x.p.role === "pick"; }) && a[0].p.role !== "budget") a[0].role = "pick";
+    });
+    return out;
+  }
+  function housePick(c, ch) {
+    var a = splitPicks(c)[ch].filter(function (x) { return x.p.photo; });
+    if (a.length) return a[0].p;
+    return (c.picks[ch] || []).filter(function (x) { return x.photo; })[0];
+  }
+  function rich(t) {   // escape, then turn [[id|Label]] into in-app links
+    return esc(t).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, function (_, id, label) { return '<a class="cardlink" href="#/card/' + id + '">' + label + ' ›</a>'; });
+  }
   function coverPhotos(c) {
     if (c.cover) return c.cover;
     var out = [c.hero];
@@ -106,6 +130,13 @@
   }
 
   // ---------- search ----------
+  var QNOTES = [
+    [/\b(curd|dahi|thayir|thayiru)\b/i, "In Finland, curd is sold as yogurt (jogurtti). Look for plain = maustamaton."],
+    [/\b(atta|chapati|chapathi|roti|phulka)\b/i, "Atta is whole-wheat flour: look for täysjyvävehnäjauho or grahamjauho."],
+    [/\bmaida\b/i, "Maida is plain white wheat flour: vehnäjauho."],
+    [/\b(paneer)\b/i, "Paneer isn't in ShelfSure yet. Cottage cheese (raejuusto) is a different product."]
+  ];
+  function qnote(q) { for (var i = 0; i < QNOTES.length; i++) if (QNOTES[i][0].test(q)) return QNOTES[i][1]; return ""; }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 %]/g, " ").replace(/\s+/g, " ").trim(); }
   function localSearch(q) {
     var nq = norm(q); if (!nq) return [];
@@ -153,7 +184,7 @@
           '<div class="ob-logo"><img src="/icon.svg" alt="">ShelfSure</div>' +
           '<div class="collage"><img src="' + img("625") + '" alt="Milk shelf in a Finnish supermarket"><img src="' + img("675") + '" alt="Yogurt on a Finnish shelf"><span class="stamp">📷 Real photos from Prisma &amp; K-Citymarket</span></div>' +
           '<h1>New here? Never shop <em>in the dark.</em></h1>' +
-          '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the <span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
+          '<p class="swapline"><span class="need" id="swapNeed">For curry</span>, pick the<span class="swap" id="swap"><s class="old">whipping cream</s><b class="new">cooking cream</b></span></p>' +
           '<p>ShelfSure is your friend in Finnish supermarkets: the real package, the Finnish words on it, and which one to take. No more burnt milk.</p>' +
         '</section>' +
         '<section class="ob-slide">' +
@@ -165,16 +196,16 @@
         '</section>' +
         '<section class="ob-slide">' +
           '<h1 style="margin-top:44px">Two supermarket <em>families.</em></h1>' +
-          '<p>Almost every supermarket you walk into belongs to one of these. Each has its own cheaper house brand. Big brands like Valio, Arla and LV are sold in both.</p>' +
+          '<p>Almost every supermarket you walk into belongs to one of these. Each has its own cheaper house brand. Well-known brands are sold in both.</p>' +
           '<div class="fam info">' +
             '<div class="s"><span class="dot">S</span><span><strong>S Group</strong><small>' + CHAINS.S.stores + '<br>House brands: ' + CHAINS.S.own + '</small></span></div>' +
             '<div class="k"><span class="dot">K</span><span><strong>K Group</strong><small>' + CHAINS.K.stores + '<br>House brands: ' + CHAINS.K.own + '</small></span></div>' +
           '</div>' +
-          '<p>Every product shows what to pick in both, so it works wherever you shop.</p>' +
+          '<p>Every product shows what to pick in both, so it works wherever you shop. <span class="small">Lidl is coming later.</span></p>' +
           '<button class="btn wide big" id="obStart">Start</button>' +
         '</section>' +
       '</div>' +
-      '<div class="ob-foot"><div class="ob-dots" id="obDots"><i data-go="0" role="button" aria-label="Screen 1"></i><i data-go="1" role="button" aria-label="Screen 2"></i><i data-go="2" role="button" aria-label="Screen 3"></i></div><span class="ob-nav"><button class="btn ghost" id="obBack" aria-label="Back">←</button><button class="btn" id="obNext">Next</button></span></div>' +
+      '<div class="ob-foot"><div class="ob-dots" id="obDots"><i data-go="0" role="button" aria-label="Screen 1"></i><i data-go="1" role="button" aria-label="Screen 2"></i><i data-go="2" role="button" aria-label="Screen 3"></i></div><button class="btn" id="obNext">Next</button></div>' +
       '</div>';
     var track = document.getElementById("obTrack");
     var dots = document.querySelectorAll("#obDots i");
@@ -184,13 +215,12 @@
       var i = idx();
       dots.forEach(function (d, j) { d.classList.toggle("on", j === i); });
       next.style.visibility = i === 2 ? "hidden" : "visible";
-      document.getElementById("obBack").style.visibility = i === 0 ? "hidden" : "visible";
       document.getElementById("obSkip").style.visibility = i === 2 ? "hidden" : "visible";
     }
     track.addEventListener("scroll", function () { window.requestAnimationFrame(paint); });
     dots.forEach(function (d) { d.onclick = function () { track.scrollTo({ left: +d.getAttribute("data-go") * track.clientWidth, behavior: "smooth" }); }; });
-    document.getElementById("obBack").onclick = function () { track.scrollTo({ left: Math.max(0, idx() - 1) * track.clientWidth, behavior: "smooth" }); };
-    document.onkeydown = function (e) { if (!document.getElementById("obTrack")) { document.onkeydown = null; return; } if (e.key === "ArrowRight") next.onclick(); if (e.key === "ArrowLeft") document.getElementById("obBack").onclick(); };
+    function prev() { track.scrollTo({ left: Math.max(0, idx() - 1) * track.clientWidth, behavior: "smooth" }); }
+    document.onkeydown = function (e) { if (!document.getElementById("obTrack")) { document.onkeydown = null; return; } if (e.key === "ArrowRight") next.onclick(); if (e.key === "ArrowLeft") prev(); };
     next.onclick = function () { track.scrollTo({ left: (idx() + 1) * track.clientWidth, behavior: "smooth" }); };
     document.getElementById("obSkip").onclick = function () { track.scrollTo({ left: 2 * track.clientWidth, behavior: "smooth" }); log("onboarding_skip", {}); };
     document.getElementById("obStart").onclick = function () {
@@ -279,9 +309,10 @@
         return;
       }
       var res = localSearch(v);
-      box.innerHTML = res.length
+      var qn = qnote(v);
+      box.innerHTML = (qn ? '<div class="qnote">💡 ' + esc(qn) + '</div>' : '') + (res.length
         ? '<div class="sec-label">' + res.length + (res.length === 1 ? ' match' : ' matches') + '</div><div class="grid" id="grid">' + tiles(res) + '</div>'
-        : '<div class="empty" id="none">Not in ShelfSure yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>';
+        : '<div class="empty" id="none">Not in ShelfSure yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>');
       bindTiles(box);
       clearTimeout(aiTimer);
       if (v.length >= 3 && v !== lastAI) aiTimer = setTimeout(function () { runAI(v, res); }, aiNow ? 0 : 900);
@@ -319,47 +350,54 @@
     var cover = cp.length >= 3 ? '<div class="cover mosaic">' + cp.map(function (p) { return '<img src="' + img(p) + '" alt="" data-zoom="' + p + '">'; }).join("")
       : '<div class="cover"><img src="' + img(c.hero) + '" alt="' + esc(c.name) + '" data-zoom="' + c.hero + '">';
     var h = '<div class="cardpage">' + cover +
-      '<button class="back" id="back" aria-label="Back">←</button>' +
       '<div class="ttl"><h1>' + esc(c.name) + '</h1><span class="fi">' + esc(c.fi) + '</span></div></div>' +
       '<div class="cbody">' +
       '<div class="sec-label">Look for these words on the pack</div>' +
       '<div class="wordchips">' + c.words.map(function (w) { return '<div class="wordchip"><b>' + esc(w[0]) + '</b><span>' + esc(w[1]) + '</span></div>'; }).join("") + '</div>' +
-      '<div class="summary">' + esc(c.summary) + '</div>' +
-      (c.story ? '<div class="cstory"><b>💬 It happened to a newcomer</b>' + esc(c.story) + '</div>' : '');
+      '<div class="summary">' + rich(c.summary) + '</div>' +
+      (c.colors ? '<div class="ccode">' + c.colors.map(function (k) { return '<div class="cc"><i style="background:' + k[0] + '"></i><b>' + k[1] + '</b><span>' + esc(k[2]) + '</span></div>'; }).join("") + '</div>' : '') +
+      (c.story ? '<details class="cstory"><summary>❓ Why it matters</summary>' + esc(c.story) + '</details>' : '') +
+      (c.tips && c.tips.length ? '<ul class="tips top">' + c.tips.map(function (t) { return '<li>💡 ' + rich(t) + '</li>'; }).join("") + '</ul>' : '');
 
+    var sp = splitPicks(c);
+    function pickHtml(x, label, priceHtml) {
+      var p = x.p, ch = x.ch, role = x.role || p.role;
+      return '<div class="pick">' + (p.photo ? '<img src="' + img(p.photo) + '" alt="' + esc(p.name) + '" data-zoom="' + p.photo + '">' : '<div class="noimg">No photo yet</div>') +
+        '<div class="body">' + (label === false ? '' : '<span class="badge ' + role + '">' + (label || ROLE_LABEL[role]) + '</span>') +
+        '<div class="name">' + esc(p.name) + '</div>' + priceHtml +
+        (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
+        '<button class="add ' + (inList(p.name, ch) ? "added" : "") + '" data-add="' + ch + ':' + x.i + '">' + (inList(p.name, ch) ? "✓ In my list" : "+ Add to list") + '</button>' +
+        '</div></div>';
+    }
     chainsShown().forEach(function (ch) {
-      var picks = c.picks[ch] || [];
+      if (!sp[ch].length) return;
       h += '<div class="chainhead"><i style="background:' + CHAINS[ch].color + '"></i><h2>At ' + CHAINS[ch].short + '</h2></div>' +
-        '<div class="small">' + CHAINS[ch].stores + ' · prices checked at ' + CHAINS[ch].checked + '</div>';
-      var lastGroup = null;
-      picks.forEach(function (p, i) {
-        if (p.group && p.group !== lastGroup) { h += '<div class="grp">' + esc(p.group) + '</div>'; lastGroup = p.group; }
-        h += '<div class="pick">' + (p.photo ? '<img src="' + img(p.photo) + '" alt="' + esc(p.name) + '" data-zoom="' + p.photo + '">' : '<div class="noimg">No photo yet</div>') +
-          '<div class="body"><span class="badge ' + p.role + '">' + ROLE_LABEL[p.role] + '</span>' +
-          '<div class="name">' + esc(p.name) + '</div>' +
-          (p.price ? '<div class="price">' + esc(p.price) + '</div>' : '') +
-          (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
-          '<button class="add ' + (inList(p.name, ch) ? "added" : "") + '" data-add="' + ch + ':' + i + '">' + (inList(p.name, ch) ? "✓ In my list" : "+ Add to list") + '</button>' +
-          '</div></div>';
-      });
-      if (!picks.length) h += '<div class="empty">Not photographed at ' + CHAINS[ch].short + ' yet.</div>';
+        '<div class="small">House brand · ' + CHAINS[ch].stores + ' · checked at ' + CHAINS[ch].checked + '</div>';
+      sp[ch].forEach(function (x) { h += pickHtml(x, null, x.p.price ? '<div class="price">' + esc(x.p.price) + '</div>' : ''); });
     });
+    var others = sp.other.filter(function (x) { return x.chains.some(function (ch) { return chainsShown().indexOf(ch) >= 0; }); });
+    if (others.length) {
+      h += '<div class="chainhead"><i style="background:linear-gradient(90deg,#00843d 50%,#e5531a 50%)"></i><h2>Other brands</h2></div>' +
+        '<div class="small">Brands like these are sold in many stores. Dots show where we saw them.</div>';
+      others.forEach(function (x) {
+        var pr = x.chains.map(function (ch) { return '<span class="pr"><i style="background:' + CHAINS[ch].color + '"></i>' + (x.prices[ch] ? esc(x.prices[ch]) : CHAINS[ch].short) + '</span>'; }).join("");
+        h += pickHtml(x, x.p.role === "pick" ? null : false, '<div class="prices">' + pr + '</div>');
+      });
+    }
 
     var OTHER = state.chain === "S" ? /\b(pirkka|k-menu)\b/i : state.chain === "K" ? /\b(coop|xtra|kotimaista)\b/i : /$^/;
-    var looks = (c.lookalikes || []).filter(function (l) { return !OTHER.test(l.name); });
+    var looks = (c.lookalikes || []).filter(function (l) { return !OTHER.test(l.name); }).slice(0, 2);
     if (looks.length) {
       h += '<h2>⚠️ Don\'t confuse with</h2>' + looks.map(function (l) {
         return '<div class="look">' + (l.photo ? '<img src="' + img(l.photo) + '" alt="' + esc(l.name) + '" data-zoom="' + l.photo + '">' : '') +
-          '<div><div class="name">' + esc(l.name) + '</div><div class="why">' + esc(l.why) + '</div></div></div>';
+          '<div><div class="name">' + esc(l.name) + '</div><div class="why">' + rich(l.why) + '</div></div></div>';
       }).join("");
     }
-    if (c.tips && c.tips.length) h += '<h2>Good to know</h2><ul class="tips">' + c.tips.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>';
     h += '<div class="share"><p><b>Know someone who just moved to Finland?</b></p><button class="btn" id="shareBtn">Share this card</button></div>';
     h += '</div></div>';
     $view.innerHTML = h;
     window.scrollTo(0, 0);
 
-    document.getElementById("back").onclick = function () { if (cameFromApp) history.back(); else go("#/"); };
     document.getElementById("shareBtn").onclick = function () {
       var url = location.origin + "/#/card/" + c.id;
       var text = c.name + " in Finnish stores = " + c.fi + ". See which one to pick, found with ShelfSure (for newcomers in Finland):";
@@ -389,7 +427,7 @@
         z.onclick = function () { z.remove(); }; document.body.appendChild(z);
       };
     });
-    inStoreBar(c);
+    inStoreBar(c); backTop(c.name);
   }
 
   // one-tap "Found it" bar on every card
@@ -511,26 +549,35 @@
       var h = '<div class="sec-label">' + found.length + ' of ' + items.length + ' items in ShelfSure</div>';
       h += found.map(function (f) {
         var c = f.c;
-        return '<div class="planrow"><div class="pq">' + esc(f.q) + ' → <b>' + esc(c.name) + '</b> · <span class="fiw">' + esc(c.fi) + '</span></div>' +
+        var qn = qnote(f.q);
+        return '<div class="planrow"><div class="pq">' + esc(f.q) + ' → <b>' + esc(c.name) + '</b> · <span class="fiw">' + esc(c.fi) + '</span></div>' + (qn ? '<div class="qnote sm">💡 ' + esc(qn) + '</div>' : '') +
           '<div class="pphotos">' + shown.map(function (ch) {
-            var p = (c.picks[ch] || []).filter(function (x) { return x.photo; })[0];
+            var p = housePick(c, ch);
             return p ? '<figure><img src="' + img(p.photo) + '" alt="" data-zoom="' + p.photo + '"><figcaption><i style="background:' + CHAINS[ch].color + '"></i>' + CHAINS[ch].short + '</figcaption></figure>' : '';
           }).join("") + '<button class="pmore" data-card="' + c.id + '">All options ›</button></div></div>';
       }).join("");
       if (missing.length) h += '<div class="empty" style="text-align:left;margin-top:12px"><b>Not covered yet:</b> ' + missing.map(esc).join(", ") + '<br><span class="small">ShelfSure covers everyday basics for now. We note what people ask for and add the most wanted next.</span></div>';
-      if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Add everyday picks to My list</button>';
+      if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Add these to My list</button>';
       var out = document.getElementById("planOut"); out.innerHTML = h;
       bindTiles(out);
       out.querySelectorAll("[data-zoom]").forEach(function (im) { im.onclick = function () { var z = document.createElement("div"); z.className = "zoom"; z.innerHTML = '<img src="' + img(im.getAttribute("data-zoom")) + '" alt="">'; z.onclick = function () { z.remove(); }; document.body.appendChild(z); }; });
       var add = document.getElementById("planAdd");
-      if (add) add.onclick = function () {
+      function addFor(chs) {
         var n = 0;
-        found.forEach(function (f) { shown.forEach(function (ch) {
-          var p = (f.c.picks[ch] || [])[0]; if (!p || inList(p.name, ch)) return;
+        found.forEach(function (f) { chs.forEach(function (ch) {
+          var p = housePick(f.c, ch); if (!p || inList(p.name, ch)) return;
+          var i = (f.c.picks[ch] || []).indexOf(p);
           state.list.push({ cardId: f.c.id, cardName: f.c.name, name: p.name, photo: p.photo, price: p.price, chain: ch, status: null }); n++;
         }); });
         save("ss_list", state.list); updateChrome("search"); toast(n ? "Added " + n + " to My list" : "Already in My list");
-        log("plan_add_all", { n: n });
+        log("plan_add_all", { n: n, chains: chs });
+      }
+      if (add) add.onclick = function () {
+        if (state.chain === "S" || state.chain === "K") return addFor([state.chain]);
+        sheet('<h2>Where are you shopping today?</h2><p class="small">We\'ll add one package per item, from that store.</p>' +
+          '<div class="fam"><button class="s" data-c="S"><span class="dot">S</span><span><strong>S Group</strong><small>' + CHAINS.S.stores + '</small></span></button>' +
+          '<button class="k" data-c="K"><span class="dot">K</span><span><strong>K Group</strong><small>' + CHAINS.K.stores + '</small></span></button></div>',
+          function (sh) { sh.querySelectorAll("[data-c]").forEach(function (b) { b.onclick = function () { clearSheet(); addFor([b.getAttribute("data-c")]); }; }); });
       };
       if (quiet !== true) log("plan", { items: items.length, found: found.map(function (f) { return f.c.id; }), missing: missing.slice(0, 20) });
     }
@@ -582,7 +629,7 @@
   // ---------- router ----------
   var cameFromApp = false;
   function route() {
-    clearOverlays();
+    clearOverlays(); if (typeof resetTop === "function") resetTop();
     var h = location.hash || "#/";
     if (h.indexOf("#/welcome") === 0 || h.indexOf("#/about") === 0) return viewOnboarding(0);
     if (!state.onboarded) {
@@ -598,7 +645,13 @@
     if (h.indexOf("#/info") === 0) return viewInfo();
     return viewHome();
   }
-  document.getElementById("homeBtn").onclick = function () { currentCat = "All"; go("#/"); };
+  var $home = document.getElementById("homeBtn"), homeHTML = $home.innerHTML;
+  function resetTop() { $home.innerHTML = homeHTML; $home.classList.remove("backmode"); $home.onclick = function () { currentCat = "All"; go("#/"); }; }
+  function backTop(label) {
+    $home.innerHTML = '<span class="barrow">←</span><span class="btitle">' + esc(label) + '</span>'; $home.classList.add("backmode");
+    $home.onclick = function () { if (cameFromApp) history.back(); else go("#/"); };
+  }
+  resetTop();
   document.getElementById("chainChip").onclick = openStoreSheet;
   window.addEventListener("hashchange", function () { cameFromApp = true; route(); });
   route();

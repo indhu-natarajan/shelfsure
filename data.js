@@ -8,10 +8,11 @@ window.SEEN = { K: "K-Citymarket, 28 Nov 2026", S: "Prisma, 29 Nov 2026" };
 
 window.CARDS = [
 {
-  id: "milk", name: "Milk", fi: "Maito", category: "Dairy", hero: "625",
+  id: "milk", name: "Milk", fi: "Maito", category: "Dairy", hero: "625", cover: ["011","625","029"],
   story: "She took the light-blue carton at random. It was fat-free (rasvaton) and burnt at the bottom every time she boiled it. It took her a month to work out why.",
   aliases: ["milk","maito","whole milk","full fat milk","low fat milk","skim milk","skimmed milk","fat free milk","lactose free milk","milk for tea","milk for chai","milk for kids","doodh","paal"],
-  summary: "Cartons are colour-coded: RED = whole, DARK BLUE = light (low-fat), LIGHT BLUE = fat-free.",
+  summary: "Pick by the carton colour.",
+  colors: [["#d62f2f","RED","Täysmaito · whole"],["#1f3f8f","DARK BLUE","Kevytmaito · low-fat"],["#7fb7e6","LIGHT BLUE","Rasvaton · fat-free"]],
   words: [
     ["täysmaito", "whole milk (about 3.5% fat)"],
     ["kevytmaito", "light / low-fat milk (1.5% fat)"],
@@ -49,8 +50,8 @@ window.CARDS = [
 },
 {
   id: "yogurt", name: "Plain yogurt (curd-style)", fi: "Jogurtti", category: "Dairy", hero: "675",
-  aliases: ["yogurt","yoghurt","jogurtti","curd","dahi","thayir","raita","greek yogurt","turkish yogurt","plain yogurt","natural yogurt","yogurt for marination","marinade"],
-  summary: "For curd-style use (raita, marination), look for PLAIN = MAUSTAMATON. Turkish- and Greek-style are thick, 10% fat.",
+  aliases: ["curd","dahi","thayir","yoghurt","yogurt","yoghurt","jogurtti","curd","dahi","thayir","raita","greek yogurt","turkish yogurt","plain yogurt","natural yogurt","yogurt for marination","marinade"],
+  summary: "In Finland, curd is sold as YOGURT (jogurtti). For curd-style use, look for PLAIN = MAUSTAMATON. Turkish- and Greek-style are thick and creamy (about 10% fat), great for raita, marinades and gravies.",
   words: [
     ["jogurtti", "yogurt"],
     ["maustamaton", "plain / unflavoured"],
@@ -60,7 +61,7 @@ window.CARDS = [
     ["laktoositon", "lactose-free"]
   ],
   tips: [
-    "Many flavoured yogurts have the same tub design, check for MAUSTAMATON or a plain white picture.",
+    "Need it thicker and high in protein (e.g. for overnight oats)? See [[rahka|Rahka]].",
     "The 1 kg tubs are the best value for everyday use."
   ],
   picks: {
@@ -77,10 +78,8 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Viili", why:"A Finnish fermented milk with a stringy texture, not yogurt", photo:"650" },
-    { name:"Kotimaista viili 1%", why:"Same round pots as yogurt", photo:"645" },
-    { name:"Flavoured Greek yogurt", why:"Looks the same, has fruit inside", photo:"655" },
-    { name:"Maitorahka (quark)", why:"Thicker, high protein, see the Rahka card", photo:"537" }
+    { name:"Flavoured Greek yogurt", why:"Looks the same, but it's fruit-flavoured", photo:"655" },
+    { name:"Viili", why:"A Finnish fermented milk with a stringy texture. It isn't yogurt", photo:"650" }
   ]
 },
 {
@@ -131,7 +130,7 @@ window.CARDS = [
   ],
   tips: [
     "Plain cooking cream has no picture of herbs/cheese/pepper and no flavour word.",
-    "Kuohukerma / vispikerma is WHIPPING cream, see the Whipping cream card."
+    "Kuohukerma / vispikerma is WHIPPING cream. See [[whippingcream|Whipping cream]]."
   ],
   picks: {
     K: [
@@ -307,7 +306,7 @@ window.CARDS = [
     S: [
       { role:"pick", name:"Elovena luomu täysjyvä kaurahiutale 900 g", price:"3.85 €", photo:"495" },
       { role:"budget", name:"Kotimaista iso kaurahiutale 1 kg", price:"1.39 €", photo:"488" },
-      { role:"option", name:"Myllyn Paras iso kaurahiutale 1 kg", price:"1.95 €", photo:"491" }
+      { role:"option", name:"Myllyn Paras iso kaurahiutale 1 kg", price:"2.75 €", photo:"491" }
     ]
   },
   lookalikes: [
@@ -420,9 +419,9 @@ window.CARDS = [
   ]
 },
 {
-  id: "laundry", name: "Laundry liquid", fi: "Pyykinpesuneste", category: "Cleaning", hero: "762", cover: ["762","783","813"],
+  id: "laundry", name: "Laundry liquid", fi: "Pyykinpesuneste", category: "Cleaning", hero: "762", cover: ["325","800","762"],
   aliases: ["laundry","detergent","laundry detergent","laundry liquid","liquid detergent","washing liquid","pyykinpesuneste","pyykinpesuaine","color detergent","colour detergent","white clothes","black clothes","dark clothes","wool","silk","omo","lv","serto","erisan","luvil"],
-  summary: "Most people just need a COLOUR detergent (KIRJO / COLOR) for everyday mixed loads. Take WHITE / VALKO only for pure whites, BLACK / TUMMA for darks. HUUHTELUAINE is fabric softener, not detergent! Big brands (LV, Serto, OMO, Erisan) are sold in both chains.",
+  summary: "Most people just need a COLOUR detergent (KIRJO / COLOR) for everyday mixed loads. Only washing pure whites or darks? The same brands make VALKO / WHITE and TUMMA / BLACK. HUUHTELUAINE is fabric softener, not detergent!",
   words: [
     ["pyykinpesuneste", "laundry liquid"],
     ["kirjo / color", "for coloured clothes"],
@@ -435,43 +434,29 @@ window.CARDS = [
   ],
   tips: [
     "Wash dark and light clothes separately, new clothes can bleed colour.",
-    "A colour-catcher sheet helps with mixed loads (see Colour catcher).",
-    "Prefer powder? See the Washing powder card."
+    "A colour-catcher sheet helps with mixed loads. See [[colourcatcher|Colour catcher]].",
+    "Prefer powder? See [[powder|Washing powder]]."
   ],
   picks: {
     K: [
-      { role:"pick", group:"Coloured clothes (most loads)", name:"LV Color pyykinpesuneste 750 ml", price:"4.59 €", photo:"762" },
-      { role:"budget", group:"Coloured clothes (most loads)", name:"Pirkka kirjo pyykinpesuaine 900 ml", price:"2.55 €", photo:"800" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Serto Kirjo pyykinpesuneste", price:"", photo:"730" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"OMO Color", price:"", photo:"760" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Erisan Kirjo, fragrance-free", price:"", photo:"796" },
-      { role:"option", group:"White clothes only", name:"LV White 750 ml", price:"4.95 €", photo:"783" },
-      { role:"option", group:"White clothes only", name:"Serto Valko", price:"", photo:"780" },
-      { role:"option", group:"Dark clothes", name:"Pirkka tumma 900 ml", price:"2.55 €", photo:"724" },
-      { role:"option", group:"Dark clothes", name:"LV Black", price:"", photo:"813" },
-      { role:"option", group:"Dark clothes", name:"Serto Tumma", price:"", photo:"811" },
-      { role:"option", group:"Dark clothes", name:"Luvil Intense Black", price:"", photo:"748" },
-      { role:"option", group:"Wool & silk", name:"Pirkka villa & silkki 750 ml", price:"3.19 €", photo:"814" }
+      { role:"pick", name:"Pirkka kirjo pyykinpesuaine 900 ml", price:"2.55 €", photo:"800" },
+      { role:"option", name:"LV Color pyykinpesuneste 750 ml", price:"4.59 €", photo:"762" },
+      { role:"option", name:"OMO Color pyykinpesuneste 920 ml", price:"2 for 10.00 € (Plussa offer, Nov)", photo:"760" },
+      { role:"option", name:"Erisan Kirjo pyykinpesuneste 850 ml", price:"5.29 €", photo:"796" },
+      { role:"option", name:"Serto Kirjo pyykinpesuneste 750 ml", price:"", photo:"730" }
     ],
     S: [
-      { role:"pick", group:"Coloured clothes (most loads)", name:"Coop Color 1 l", price:"", photo:"325" },
-      { role:"budget", group:"Coloured clothes (most loads)", name:"Xtra Sensitive Color 2 l", price:"3.05 €", photo:"318" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Xtra Color", price:"", photo:"320" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color Sensitive 1 l", price:"", photo:"322" },
-      { role:"option", group:"White clothes only", name:"Coop White 1 l", price:"2.69 €", photo:"332" },
-      { role:"option", group:"Dark clothes", name:"Coop Black 1 l", price:"2.69 €", photo:"339" },
-      { role:"option", group:"Wool & silk", name:"Wool & Silk liquid", price:"3.19 €", photo:"342" }
+      { role:"pick", name:"Coop Color pyykinpesuneste 1 l", price:"2.69 €", photo:"325" },
+      { role:"budget", name:"Xtra Sensitive Color pyykinpesuneste 2 l", price:"3.05 €", photo:"318" }
     ]
   },
   lookalikes: [
     { name:"Huuhteluaine (fabric softener)", why:"Same bottles, same aisle. Softens, doesn't clean", photo:"432" },
-    { name:"Serto huuhteluaine", why:"Fabric softener", photo:"438" },
-    { name:"Pyykkietikka", why:"Laundry vinegar, not detergent", photo:"755" },
-    { name:"Pirkka sportti", why:"Detergent for sportswear only", photo:"759" }
+    { name:"Pyykkietikka", why:"Laundry vinegar, not detergent", photo:"755" }
   ]
 },
 {
-  id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["348","786","338"],
+  id: "powder", name: "Washing powder", fi: "Pyykinpesujauhe", category: "Cleaning", hero: "348", cover: ["338","786","348"],
   aliases: ["laundry","laundry powder","washing powder","detergent powder","powder detergent","powder","pyykinpesujauhe","sooda","omo powder","serto sooda"],
   summary: "Same rule as liquids: KIRJO / COLOR for everyday coloured loads, VALKO / WHITE for whites only. HAJUSTEETON = no perfume, good for sensitive skin. Powder comes in a cardboard box.",
   words: [
@@ -483,21 +468,17 @@ window.CARDS = [
   ],
   tips: [
     "The number of washes (e.g. 26 or 28) is printed on the box. Compare that, not just the price.",
-    "Prefer liquid? See the Laundry liquid card."
+    "Prefer liquid? See [[laundry|Laundry liquid]]."
   ],
   picks: {
     K: [
-      { role:"pick", group:"Coloured clothes (most loads)", name:"OMO Color washing powder", price:"", photo:"786" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Luvil Classic Regular", price:"", photo:"770" },
-      { role:"option", group:"Fragrance-free", name:"Serto Sooda hajusteeton", price:"", photo:"809" }
+      { role:"option", name:"OMO Color washing powder", price:"", photo:"786" },
+      { role:"option", name:"Luvil Classic Regular", price:"", photo:"770" }
     ],
     S: [
-      { role:"pick", group:"Coloured clothes (most loads)", name:"Serto Sooda Kirjo", price:"5.25 €", photo:"348" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color washing powder", price:"", photo:"338" },
-      { role:"option", group:"Coloured clothes (most loads)", name:"Coop Color Sensitive washing powder", price:"", photo:"337" },
-      { role:"option", group:"White clothes only", name:"Serto Sooda Valko", price:"5.25 €", photo:"349" },
-      { role:"option", group:"White clothes only", name:"Coop White Sensitive washing powder", price:"", photo:"344" },
-      { role:"option", group:"Fragrance-free", name:"Serto Sooda hajusteeton", price:"5.25 €", photo:"351" }
+      { role:"pick", name:"Coop Color washing powder", price:"", photo:"338" },
+      { role:"option", name:"Serto Sooda Kirjo", price:"5.25 €", photo:"348" },
+      { role:"option", name:"Serto Sooda hajusteeton (fragrance-free)", price:"5.25 €", photo:"351" }
     ]
   },
   lookalikes: [
@@ -577,7 +558,7 @@ window.CARDS = [
     ]
   },
   lookalikes: [
-    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf, only for dishwasher machines (see Rinse aid)", photo:"372" }
+    { name:"Coop huuhtelukirkaste (rinse aid)", why:"Clear bottle on the same shelf, only for dishwasher machines. See [[rinseaid|Rinse aid]]", photo:"372" }
   ]
 },
 {
@@ -603,7 +584,7 @@ window.CARDS = [
   },
   lookalikes: [
     { name:"Hand dishwashing liquid", why:"Same aisle, NOT for machines", photo:"357" },
-    { name:"Rinse aid (huuhtelukirkaste)", why:"A separate liquid for the machine's rinse-aid slot, see the Rinse aid card", photo:"372" }
+    { name:"Rinse aid (huuhtelukirkaste)", why:"A separate liquid for the machine's rinse-aid slot. See [[rinseaid|Rinse aid]]", photo:"372" }
   ]
 },
 {
