@@ -208,10 +208,10 @@ window.CARDS = [
 },
 {
   id: "cottagecheese", name: "Cottage cheese", fi: "Raejuusto", category: "Dairy", hero: "080",
-  aliases: ["cottage cheese","raejuusto","rae","keso","paneer alternative"],
+  aliases: ["paneer","cottage cheese","raejuusto","rae","keso","paneer alternative"],
   summary: "Cottage cheese = RAEJUUSTO (or 'rae'). Arla's brand is KESO.",
   words: [ ["raejuusto / rae", "cottage cheese"], ["rasvaton", "fat-free"], ["maustamaton", "plain"] ],
-  tips: [ "It is not paneer, paneer is sold separately in bigger stores (look for 'paneer')." ],
+  tips: [ "It is not paneer. Prisma sells Arla Apetina Paneer, lighter than Indian malai paneer; for malai paneer, try an Indian grocery store." ],
   picks: {
     K: [
       { role:"pick", name:"Valio Arki rae 500 g, lactose-free", price:"2.95 €", photo:"080" },

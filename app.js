@@ -134,7 +134,7 @@
     [/\b(curd|dahi|thayir|thayiru)\b/i, "In Finland, curd is sold as yogurt (jogurtti). Look for plain = maustamaton."],
     [/\b(atta|chapati|chapathi|roti|phulka)\b/i, "Atta is whole-wheat flour: look for täysjyvävehnäjauho or grahamjauho."],
     [/\bmaida\b/i, "Maida is plain white wheat flour: vehnäjauho."],
-    [/\b(paneer)\b/i, "Paneer isn't in ShelfSure yet. Cottage cheese (raejuusto) is a different product."]
+    [/\b(paneer)\b/i, "Prisma sells Arla Apetina Paneer (not photographed yet). It's lighter and firmer than Indian malai paneer. For that, try an Indian grocery store. Cottage cheese (raejuusto) is a different product."]
   ];
   function qnote(q) { for (var i = 0; i < QNOTES.length; i++) if (QNOTES[i][0].test(q)) return QNOTES[i][1]; return ""; }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 %]/g, " ").replace(/\s+/g, " ").trim(); }
