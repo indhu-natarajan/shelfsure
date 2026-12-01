@@ -215,7 +215,6 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Valio Arki rae 500 g, lactose-free", price:"2.95 €", photo:"080" },
-      { role:"budget", name:"K-Menu raejuusto 400 g, fat-free", price:"1.95 €" },
       { role:"option", name:"Arla Keso cottage cheese, maustamaton", price:"", photo:"087" }
     ],
     S: [
@@ -276,7 +275,7 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Pirkka vapaan kanan isot munat L15 1020 g", price:"4.55 €", photo:"178" },
-      { role:"budget", name:"Eggs S/M 10 pcs 430 g", price:"2.19 €" }
+      { role:"budget", name:"K-Menu vapaan kanan munat S/M 430 g", price:"2.19 €", photo:"166" }
     ],
     S: [
       { role:"pick", name:"Kotimaista isot vapaan kanan munat L", price:"4.35 €", photo:"574" },
@@ -301,7 +300,7 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Elovena täysjyvä kaurahiutale 1 kg", price:"2.25 €", photo:"230" },
-      { role:"budget", name:"Pirkka kaurahiutale 1 kg", price:"0.99 €" }
+      { role:"budget", name:"Pirkka kaurahiutale 1 kg", price:"0.99 €", photo:"215" }
     ],
     S: [
       { role:"pick", name:"Elovena luomu täysjyvä kaurahiutale 900 g", price:"3.85 €", photo:"495" },
@@ -373,12 +372,10 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Pirkka täysjyvä paahtoleipä 430 g", price:"1.65 €", photo:"248" },
-      { role:"option", name:"Fazer Paahto vehnä & puffattu kaura 350 g", price:"2.25 €", photo:"249" },
-      { role:"option", name:"Fazer Puikula täysjyväruis", price:"1.99 €" }
+      { role:"option", name:"Fazer Paahto vehnä & puffattu kaura 350 g", price:"2.25 €", photo:"249" }
     ],
     S: [
       { role:"pick", name:"Kotimaista Kaura (oat) bread", price:"", photo:"690" },
-      { role:"budget", name:"Xtra vehnäpaahto 500 g (wheat toast)", price:"0.98 €" },
       { role:"option", name:"Fazer Paahto vehnä & puffattu kaura", price:"1.99 €", photo:"689" }
     ]
   },
@@ -602,7 +599,7 @@ window.CARDS = [
     "Without it, plastic and glass often come out wet."
   ],
   picks: {
-    K: [ { role:"pick", name:"Rinse aid (huuhtelukirkaste)", price:"not photographed at K yet" } ],
+    K: [],
     S: [ { role:"pick", name:"Coop huuhtelukirkaste 0.5 l", price:"2.15 €", photo:"372" } ]
   },
   lookalikes: [
