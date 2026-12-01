@@ -126,7 +126,8 @@ window.CARDS = [
     ["pippuri", "pepper (flavoured)"],
     ["sipuli", "onion (flavoured)"],
     ["juusto", "cheese (flavoured)"],
-    ["laktoositon / HYLA", "lactose-free / low-lactose"]
+    ["laktoositon / HYLA", "lactose-free / low-lactose"],
+    ["keittiön", "'kitchen': Valio's cooking range"]
   ],
   tips: [
     "Plain cooking cream has no picture of herbs/cheese/pepper and no flavour word.",
@@ -146,16 +147,13 @@ window.CARDS = [
   },
   lookalikes: [
     { name:"Pippurikerma (pepper cream)", why:"Same size carton, flavoured with pepper", photo:"608" },
-    { name:"Sipulikerma (onion cream)", why:"Flavoured", photo:"610" },
-    { name:"Juustokerma (cheese cream)", why:"Flavoured", photo:"606" },
-    { name:"Valio Keittiön flavoured ruokakerma", why:"Same design as plain, check the picture", photo:"069" },
-    { name:"Flora / Mildä", why:"Plant-based 'cream' (vegetable fat), next to real cream", photo:"611" }
+    { name:"Kermaviili (sour cream)", why:"Thick and sour, used for dips and baking. Not for cooking like cream", photo:"075" }
   ]
 },
 {
   id: "whippingcream", name: "Whipping cream", fi: "Kuohukerma", category: "Dairy", hero: "041",
   aliases: ["whipping cream","heavy cream","double cream","kuohukerma","vispikerma","cream for sweets","cream for dessert","cream for indian sweets","whipped cream"],
-  summary: "For whipping and desserts: KUOHUKERMA or VISPIKERMA (about 35–36% fat).",
+  summary: "KUOHUKERMA or VISPIKERMA (about 35–36% fat). Best for whipped cream and desserts, and good for rich, creamy sauces.",
   words: [
     ["kuohukerma", "whipping cream"],
     ["vispikerma", "whipping cream (Pirkka name)"],
@@ -285,14 +283,14 @@ window.CARDS = [
   lookalikes: []
 },
 {
-  id: "oats", name: "Oats", fi: "Kaurahiutale", category: "Breakfast", hero: "488",
-  aliases: ["oats","oat","rolled oats","oatmeal","porridge","kaura","kaurahiutale","overnight oats","jumbo oats"],
-  summary: "Oat flakes = KAURAHIUTALE. ISO = large/jumbo flakes, PIKA = quick-cooking.",
+  id: "oats", name: "Oats", fi: "Kaurahiutale", category: "Oats", hero: "488",
+  aliases: ["oats","oat","instant oats","quick oats","rolled oats","oatmeal","porridge","kaura","kaurahiutale","overnight oats","jumbo oats"],
+  summary: "Rolled oats (oat flakes) = KAURAHIUTALE. ISO = large/jumbo flakes. PIKA = quick-cooking, like instant oats.",
   words: [
-    ["kaurahiutale", "oat flakes"],
+    ["kaurahiutale", "rolled oats / oat flakes"],
     ["iso", "large / jumbo flakes"],
     ["täysjyvä", "wholegrain"],
-    ["pika", "quick-cooking"],
+    ["pika", "quick-cooking (instant oats)"],
     ["luomu", "organic"],
     ["ruishiutale", "RYE flakes (not oats)"]
   ],
@@ -316,38 +314,33 @@ window.CARDS = [
   ]
 },
 {
-  id: "flour", name: "Wheat flour (and atta)", fi: "Vehnäjauho", category: "Baking", hero: "469", cover: ["469","182","195"],
-  story: "A newcomer bought potato starch (perunajauho) instead of corn starch. Another, 1.5 years here, still isn't sure which flour to buy for chapatis.",
-  aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","plain flour","maida","atta","chapati flour","chapati","roti","roti flour","puri","whole wheat flour","wholewheat flour","bread flour","baking","cake flour"],
-  summary: "Plain wheat flour for cooking and baking = PUOLIKARKEA VEHNÄJAUHO (semi-coarse). Looking for ATTA for chapatis? Atta is WHOLE-WHEAT flour: in Finnish look for TÄYSJYVÄVEHNÄJAUHO or GRAHAMJAUHO. We haven't photographed those yet.",
+  id: "flour", name: "Wheat flour", fi: "Vehnäjauho", category: "Flour", hero: "469", cover: ["469","182","195"],
+  story: "A newcomer bought potato starch (perunajauho) instead of corn starch. Another, 1.5 years here, still isn't sure which flour to buy for roti.",
+  aliases: ["flour","wheat flour","vehnäjauho","all purpose flour","plain flour","white flour","maida","atta","chapati flour","chapati","roti","roti flour","puri","naan","flatbread","pita","khubz","tortilla","whole wheat flour","wholewheat flour","bread flour","baking","cake flour"],
+  summary: "Plain wheat flour for cooking and baking = PUOLIKARKEA VEHNÄJAUHO.\nMaking roti? Atta is WHOLE-WHEAT flour: look for TÄYSJYVÄVEHNÄJAUHO or GRAHAMJAUHO (not photographed yet).\nNaan, pita or tortillas: plain wheat flour works.",
   words: [
     ["vehnäjauho", "wheat flour"],
     ["puolikarkea", "semi-coarse: everyday cooking & baking"],
     ["erikoisvehnäjauho", "'special' wheat flour for yeast baking"],
-    ["täysjyvä / grahamjauho", "WHOLE-WHEAT (closest to atta)"],
+    ["täysjyvä / grahamjauho", "WHOLE-WHEAT (for roti / atta)"],
     ["kakkuvehnäjauho", "CAKE flour (finer)"],
     ["sämpyläjauho / hiivaleipäjauho", "ready flour MIX for buns / bread"],
     ["perunajauho", "POTATO STARCH (not flour)"]
   ],
   tips: [
-    "Atta (chapati flour) = whole-wheat flour. The everyday white flour here is closer to maida.",
-    "Indian grocery stores also sell atta under Indian brands.",
-    "Sämpyläjauho is a mix with other grains, not plain flour."
+    "Sämpyläjauho and hiivaleipäjauho are ready MIXES with other grains, not plain flour."
   ],
   picks: {
     K: [
       { role:"pick", name:"Myllyn Paras puolikarkea vehnäjauho 2 kg", price:"", photo:"182" },
       { role:"budget", name:"K-Menu vehnäjauho 2 kg", price:"0.85 €", photo:"185" },
       { role:"option", name:"Pirkka erikoisvehnäjauho 2 kg", price:"1.69 €", photo:"195" },
-      { role:"option", name:"Myllärin Vehnäjauho 2.0, puolikarkea 2 kg", price:"", photo:"180" },
-      { role:"option", name:"Sunnuntai erikoisvehnäjauho 2 kg", price:"2.79 €", photo:"179" },
       { role:"option", name:"Luomu vehnäjauho (organic)", price:"3.89 €", photo:"194" }
     ],
     S: [
       { role:"pick", name:"Kotimaista puolikarkea vehnäjauho 2 kg", price:"1.19 €", photo:"469" },
       { role:"budget", name:"Xtra vehnäjauho 2 kg", price:"0.84 €", photo:"480" },
-      { role:"option", name:"Kotimaista erikoisvehnäjauho 2 kg", price:"1.65 €", photo:"483" },
-      { role:"option", name:"Artesaani vehnäjauho 2 kg", price:"4.99 €", photo:"479" }
+      { role:"option", name:"Myllyn Paras puolikarkea vehnäjauho 2 kg", price:"1.49 €", photo:"182" },
     ]
   },
   lookalikes: [
@@ -573,8 +566,7 @@ window.CARDS = [
   picks: {
     K: [
       { role:"pick", name:"Pirkka all-in-one konetiskikapseli 40 kpl", price:"7.99 €", photo:"787" },
-      { role:"option", name:"Finish Ultimate 35 kpl", price:"8.35 €", photo:"728" },
-      { role:"option", name:"Finish Power Gel", price:"6.65 €", photo:"706", note:"Liquid gel instead of tablets" }
+      { role:"option", name:"Finish Ultimate 35 kpl", price:"8.35 €", photo:"728" }
     ],
     S: [
       { role:"pick", name:"Finish Ultimate", price:"price not checked at S", photo:"728" }

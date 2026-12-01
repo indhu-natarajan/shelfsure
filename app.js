@@ -80,7 +80,7 @@
     return (c.picks[ch] || []).filter(function (x) { return x.photo; })[0];
   }
   function rich(t) {   // escape, then turn [[id|Label]] into in-app links
-    return esc(t).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, function (_, id, label) { return '<a class="cardlink" href="#/card/' + id + '">' + label + ' ›</a>'; });
+    return esc(t).replace(/\[\[([\w-]+)\|([^\]]+)\]\]/g, function (_, id, label) { return '<a class="cardlink" href="#/card/' + id + '">' + label + ' ›</a>'; }).replace(/\n/g, '<br>');
   }
   function coverPhotos(c) {
     if (c.cover) return c.cover;
@@ -121,7 +121,7 @@
     log("choose_chain", { chain: c });
   }
   function openStoreSheet() {
-    sheet('<h2>Show picks for</h2><p class="small">Only shop in one family? Pick it to hide the other. You can switch back any time.</p>' + familyButtons(state.chain),
+    sheet('<h2>Show picks for</h2><p class="small">Do you mostly shop at Prisma, S-market or Alepa? Choose S Group. Mostly at K-Market or K-Citymarket? Choose K Group. You\'ll then see only that store\'s picks. You can switch back any time.</p>' + familyButtons(state.chain),
       function (s) {
         s.querySelectorAll("[data-c]").forEach(function (b) {
           b.onclick = function () { setChain(b.getAttribute("data-c")); clearSheet(); route(); };
@@ -201,7 +201,7 @@
             '<div class="s"><span class="dot">S</span><span><strong>S Group</strong><small>' + CHAINS.S.stores + '<br>House brands: ' + CHAINS.S.own + '</small></span></div>' +
             '<div class="k"><span class="dot">K</span><span><strong>K Group</strong><small>' + CHAINS.K.stores + '<br>House brands: ' + CHAINS.K.own + '</small></span></div>' +
           '</div>' +
-          '<div class="lidl"><b>Shopping at Lidl?</b> Lidl has its own house brands, which we haven\'t covered yet. But you\'ll find many of the same well-known brands, like Valio and Arla. Look for them under <b>Well-known brands</b> on each card.</div>' +
+          '<div class="lidl"><b>Shopping at Lidl?</b> Lidl has its own house brands, which we haven\'t covered yet. But you\'ll find many of the same well-known brands, like Valio and Arla. Look for them under <b>Well-known brands</b> on each product card.</div>' +
           '<button class="btn wide big" id="obStart">Start</button>' +
         '</section>' +
       '</div>' +
@@ -362,11 +362,22 @@
       (c.tips && c.tips.length ? '<ul class="tips top">' + c.tips.map(function (t) { return '<li>💡 ' + rich(t) + '</li>'; }).join("") + '</ul>' : '');
 
     var sp = splitPicks(c);
+    function hint(name) {   // remind what the Finnish words on this pack mean
+      var n = " " + name.toLowerCase() + " ", out = [];
+      var base = (c.fi || '').toLowerCase().split('/')[0].trim();
+      c.words.forEach(function (w) {
+        w[0].toLowerCase().split("/").forEach(function (t) {
+          t = t.trim().replace(/\s*\(.*\)$/, ""); if (t.length < 3 || out.length >= 2 || t === base) return;
+          if (n.indexOf(t) >= 0 && !out.some(function (o) { return o[0] === t; })) out.push([t, w[1]]);
+        });
+      });
+      return out.length ? '<div class="whint">' + out.map(function (o) { return '<b>' + esc(o[0]) + '</b> = ' + esc(o[1].replace(/\s*\(.*\)$/, "")); }).join(" · ") + '</div>' : "";
+    }
     function pickHtml(x, label, priceHtml) {
       var p = x.p, ch = x.ch, role = x.role || p.role;
       return '<div class="pick">' + (p.photo ? '<img src="' + img(p.photo) + '" alt="' + esc(p.name) + '" data-zoom="' + p.photo + '">' : '<div class="noimg">No photo yet</div>') +
         '<div class="body">' + (label === false ? '' : '<span class="badge ' + role + '">' + (label || ROLE_LABEL[role]) + '</span>') +
-        '<div class="name">' + esc(p.name) + '</div>' + priceHtml +
+        '<div class="name">' + esc(p.name) + '</div>' + hint(p.name) + priceHtml +
         (p.note ? '<div class="note">' + esc(p.note) + '</div>' : '') +
         '<button class="add ' + (inList(p.name, ch) ? "added" : "") + '" data-add="' + ch + ':' + x.i + '">' + (inList(p.name, ch) ? "✓ Saved" : "+ Save to my list") + '</button>' +
         '</div></div>';
@@ -380,10 +391,10 @@
     var others = sp.other.filter(function (x) { return x.chains.some(function (ch) { return chainsShown().indexOf(ch) >= 0; }); });
     if (others.length) {
       h += '<div class="chainhead"><i style="background:linear-gradient(90deg,#00843d 50%,#e5531a 50%)"></i><h2>Well-known brands</h2></div>' +
-        '<div class="small">Sold in most supermarkets. Dots show where we checked the price.</div>';
+        '<div class="small">Sold in most supermarkets. Prices are where we checked them.</div>';
       others.forEach(function (x) {
-        var pr = x.chains.map(function (ch) { return '<span class="pr"><i style="background:' + CHAINS[ch].color + '"></i>' + (x.prices[ch] ? esc(x.prices[ch]) : CHAINS[ch].short) + '</span>'; }).join("");
-        h += pickHtml(x, x.p.role === "pick" ? null : false, '<div class="prices">' + pr + '</div>');
+        var pr = x.chains.map(function (ch) { return '<span class="pr"><i style="background:' + CHAINS[ch].color + '"></i>' + (ch === "S" ? "Prisma" : "K-Citymarket") + (x.prices[ch] ? " " + esc(x.prices[ch]) : "") + '</span>'; }).join("");
+        h += pickHtml(x, false, '<div class="prices">' + pr + '</div>');
       });
     }
 
@@ -425,7 +436,7 @@
     $view.querySelectorAll("[data-zoom]").forEach(function (im) {
       im.onclick = function () {
         var z = document.createElement("div"); z.className = "zoom";
-        z.innerHTML = '<img src="' + img(im.getAttribute("data-zoom")) + '" alt="">';
+        z.innerHTML = '<button class="zclose" aria-label="Close">✕</button><img src="' + img(im.getAttribute("data-zoom")) + '" alt="">';
         z.onclick = function () { z.remove(); }; document.body.appendChild(z);
       };
     });
@@ -562,7 +573,7 @@
       if (found.length) h += '<button class="btn wide" id="planAdd" style="margin-top:14px">+ Save these to my list</button>';
       var out = document.getElementById("planOut"); out.innerHTML = h;
       bindTiles(out);
-      out.querySelectorAll("[data-zoom]").forEach(function (im) { im.onclick = function () { var z = document.createElement("div"); z.className = "zoom"; z.innerHTML = '<img src="' + img(im.getAttribute("data-zoom")) + '" alt="">'; z.onclick = function () { z.remove(); }; document.body.appendChild(z); }; });
+      out.querySelectorAll("[data-zoom]").forEach(function (im) { im.onclick = function () { var z = document.createElement("div"); z.className = "zoom"; z.innerHTML = '<button class="zclose" aria-label="Close">✕</button><img src="' + img(im.getAttribute("data-zoom")) + '" alt="">'; z.onclick = function () { z.remove(); }; document.body.appendChild(z); }; });
       var add = document.getElementById("planAdd");
       function addFor(chs) {
         var n = 0;
