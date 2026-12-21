@@ -5,7 +5,7 @@
 
 // Tries several Gemini models in turn, so a busy model (503) or a retired one (404) doesn't break the app.
 const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : [])
-  .concat(["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-2.5-flash", "gemini-2.5-flash-lite"]);
+  .concat(["gemini-flash-lite-latest", "gemini-flash-latest", "gemini-2.5-flash-lite"]);   // lite first: fast enough for one sentence, answered when flash was busy
 
 async function callGemini(prompt) {
   let lastErr;
@@ -30,7 +30,7 @@ module.exports = async function handler(req, res) {
   // Health check: open /api/ask in a browser to see whether the AI is connected (never shows the key).
   if (req.method === "GET") {
     const out = { gemini_key_set: !!process.env.GEMINI_API_KEY, anthropic_key_set: !!process.env.ANTHROPIC_API_KEY,
-      supabase_set: !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY), model: process.env.GEMINI_MODEL || "gemini-flash-latest" };
+      supabase_set: !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_KEY), model: process.env.GEMINI_MODEL || "gemini-flash-lite-latest" };
     if (process.env.GEMINI_API_KEY) {
       try { const g = await callGemini('Reply with JSON only: {"ok": true}'); out.test_reply = g.text.slice(0, 80); out.model_used = g.model; }
       catch (e) { out.error = String(e.message).slice(0, 300); }
