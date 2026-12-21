@@ -131,11 +131,18 @@
 
   // ---------- search ----------
   var QNOTES = [
+    [/\b(butter chicken|chicken tikka|tikka masala|butter masala|paneer butter masala|dal makhani|biryani|palak paneer|korma|kheer|gulab jamun|rasmalai|payasam)\b/i, "That's a dish, not a product. Search for its ingredients instead, e.g. cooking cream, yogurt or butter."],
     [/\b(curd|dahi|thayir|thayiru)\b/i, "In Finland, curd is sold as yogurt (jogurtti). Look for plain = maustamaton."],
     [/\b(atta|chapati|chapathi|roti|phulka)\b/i, "Atta is whole-wheat flour: look for täysjyvävehnäjauho or grahamjauho."],
     [/\bmaida\b/i, "Maida is plain white wheat flour: vehnäjauho."],
     [/\b(paneer)\b/i, "Prisma sells Arla Apetina Paneer (not photographed yet). It's lighter and firmer than Indian malai paneer. For that, try an Indian grocery store. Cottage cheese (raejuusto) is a different product."]
   ];
+  var DISH = /\b(butter chicken|chicken tikka|tikka masala|butter masala|paneer butter masala|dal makhani|biryani|palak paneer|korma|kheer|gulab jamun|rasmalai|payasam)\b/gi;
+  function dishSearch(q) {   // "cream for butter chicken" -> search "cream"; "butter chicken" alone -> no product
+    if (!q.match(DISH)) return localSearch(q);
+    var rest = q.replace(DISH, " ").replace(/\b(for|to|make|making|of|the|a|an|my|in)\b/gi, " ").trim();
+    return rest.length > 2 ? localSearch(rest) : [];
+  }
   function qnote(q) { for (var i = 0; i < QNOTES.length; i++) if (QNOTES[i][0].test(q)) return QNOTES[i][1]; return ""; }
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 %]/g, " ").replace(/\s+/g, " ").trim(); }
   function localSearch(q) {
@@ -166,8 +173,10 @@
   }
   function askAI(q) {
     var catalogue = CARDS.map(function (c) { return { id: c.id, name: c.name, fi: c.fi, aliases: c.aliases.slice(0, 8), summary: (c.summary || '').replace(/\[\[[^|]+\|([^\]]+)\]\]/g, '$1').slice(0, 300) }; });
+    var ctl = window.AbortController ? new AbortController() : null;
+    if (ctl) setTimeout(function () { ctl.abort(); }, 8000);   // never leave "Checking our cards…" hanging
     return fetch("/api/ask", {
-      method: "POST", headers: { "Content-Type": "application/json" },
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: ctl ? ctl.signal : undefined,
       body: JSON.stringify({ query: q, chain: state.chain === "B" ? null : state.chain, catalogue: catalogue })
     }).then(function (r) { if (!r.ok) throw new Error("no ai"); return r.json(); });
   }
@@ -309,8 +318,22 @@
         bindTiles(box);
         return;
       }
-      var res = localSearch(v);
+      if (/[,;\n]/.test(v)) {   // a list typed into search: match each item on its own
+        var items = splitItems(v), found = [], missing = [];
+        items.forEach(function (it) { var r = dishSearch(it); if (r.length) found.push({ q: it, c: r[0] }); else missing.push(it); });
+        ans.innerHTML = ""; lastAI = ""; clearTimeout(aiTimer);
+        box.innerHTML = '<div class="sec-label">' + found.length + ' of ' + items.length + ' items in PickRight</div>' +
+          (found.length ? '<div class="grid">' + tiles(found.map(function (f) { return f.c; }).filter(function (c, i, a) { return a.indexOf(c) === i; })) + '</div>' : '') +
+          (missing.length ? '<div class="empty" style="text-align:left;margin-top:12px"><b>Not covered yet:</b> ' + missing.map(esc).join(", ") + '</div>' : '') +
+          '<button class="btn wide" id="asList" style="margin-top:14px">Open as my shopping list ›</button>';
+        bindTiles(box);
+        document.getElementById("asList").onclick = function () { save("ss_plan", items.join("\n")); go("#/plan"); };
+        log("search_list", { items: items.length, found: found.map(function (f) { return f.c.id; }), missing: missing.slice(0, 20) });
+        return;
+      }
       var qn = qnote(v);
+      var res = dishSearch(v);
+      if (res.length && /dish/.test(qn)) qn = "";
       box.innerHTML = (qn ? '<div class="qnote">💡 ' + esc(qn) + '</div>' : '') + (res.length
         ? '<div class="sec-label">' + res.length + (res.length === 1 ? ' match' : ' matches') + '</div><div class="grid" id="grid">' + tiles(res) + '</div>'
         : '<div class="empty" id="none">Not in PickRight yet. We\'ve noted it, thanks!<br><br>We cover everyday basics: dairy, eggs, oats, flour, bread, oil, laundry and dishwashing.</div>');
@@ -337,7 +360,7 @@
           bindTiles(box);
         }
         log("ai_answer", { q: v, ids: ids });
-      }).catch(function () { var a = document.getElementById("answer"); if (a) a.innerHTML = ""; });
+      }).catch(function (e) { var a = document.getElementById("answer"); if (a) a.innerHTML = ""; log("ai_fail", { q: v, reason: String(e && (e.name || e.message) || "error").slice(0, 60) }); });
     }
   }
 
@@ -561,12 +584,12 @@
       var t = document.getElementById("plan").value; save("ss_plan", t);
       var items = splitItems(t); if (!items.length) { if (quiet !== true) toast("Add a few items first"); return; }
       var found = [], missing = [];
-      items.forEach(function (it) { var r = localSearch(it); if (r.length) found.push({ q: it, c: r[0] }); else missing.push(it); });
+      items.forEach(function (it) { var r = dishSearch(it); if (r.length) found.push({ q: it, c: r[0] }); else missing.push(it); });
       var shown = chainsShown();
       var h = '<div class="sec-label">' + found.length + ' of ' + items.length + ' items in PickRight</div>';
       h += found.map(function (f) {
         var c = f.c;
-        var qn = qnote(f.q);
+        var qn = qnote(f.q); if (/dish/.test(qn)) qn = '';
         return '<div class="planrow"><div class="pq">' + esc(f.q) + ' → <b>' + esc(c.name) + '</b> · <span class="fiw">' + esc(c.fi) + '</span></div>' + (qn ? '<div class="qnote sm">💡 ' + esc(qn) + '</div>' : '') +
           '<div class="pphotos">' + shown.map(function (ch) {
             var p = housePick(c, ch);

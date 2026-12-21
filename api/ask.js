@@ -9,11 +9,13 @@ const MODELS = (process.env.GEMINI_MODEL ? [process.env.GEMINI_MODEL] : [])
 
 async function callGemini(prompt) {
   let lastErr;
+  const started = Date.now();
   for (const model of MODELS) {
+    if (Date.now() - started > 7000) break;   // keep the whole answer under ~8 s
     try {
       const r = await fetch(
         "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent",
-        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
+        { method: "POST", signal: AbortSignal.timeout(5000), headers: { "Content-Type": "application/json", "x-goog-api-key": process.env.GEMINI_API_KEY },
           body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: "application/json", temperature: 0.2 } }) });
       const j = await r.json();
       if (!r.ok) { lastErr = new Error(model + " " + r.status + ": " + (j?.error?.message || "error")); if (r.status === 400 || r.status === 403) throw lastErr; continue; }
